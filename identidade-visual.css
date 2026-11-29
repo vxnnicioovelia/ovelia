@@ -1,0 +1,152 @@
+/* Identidade Ovelia — paleta aprovada em 29/11/2026.
+   Camada apenas cromática: não altera conteúdo, estrutura ou interações. */
+:root {
+  --vinho:#800020;
+  --bordo:#4A0018;
+  --vinho-secundario:#A61B46;
+  --dourado:#D4A017;
+  --dourado-claro:#F4C76B;
+  --creme-identidade:#FFF1DC;
+  --bege:#E8C9A0;
+  --marrom:#321A16;
+  --branco:#FFFFFF;
+}
+
+body.tema-claro,
+body:not(.tema-escuro) {
+  --bg:var(--creme-identidade)!important;
+  --card:var(--branco)!important;
+  --ink:var(--marrom)!important;
+  --mut:#654D43!important;
+  --line:var(--bege)!important;
+  --soft:var(--bege)!important;
+  --gold:var(--dourado)!important;
+  --olive:var(--vinho)!important;
+  --hero:var(--vinho)!important;
+  --kid:var(--creme-identidade)!important;
+  --kidink:var(--marrom)!important;
+  --tinta:var(--marrom)!important;
+  --tinta-suave:#654D43!important;
+  --lavanda-25:var(--creme-identidade)!important;
+  --lavanda-50:var(--creme-identidade)!important;
+  --lavanda-75:#F8E6CB!important;
+  --lavanda-100:var(--bege)!important;
+  --lavanda-125:#F8E6CB!important;
+  --lavanda-150:var(--bege)!important;
+  --lavanda-200:var(--dourado-claro)!important;
+  --roxo-700:var(--vinho)!important;
+  --roxo-600:var(--vinho)!important;
+  --roxo-500:var(--vinho-secundario)!important;
+  color-scheme:light;
+  background:var(--creme-identidade)!important;
+  color:var(--marrom)!important;
+}
+
+body.tema-escuro {
+  --bg:var(--marrom)!important;
+  --card:var(--bordo)!important;
+  --ink:var(--creme-identidade)!important;
+  --mut:#E8C9A0!important;
+  --line:#70404A!important;
+  --soft:#4A2630!important;
+  --gold:var(--dourado-claro)!important;
+  --olive:var(--dourado-claro)!important;
+  --hero:var(--bordo)!important;
+  --kid:var(--bordo)!important;
+  --kidink:var(--creme-identidade)!important;
+  --tinta:var(--creme-identidade)!important;
+  --tinta-suave:#E8C9A0!important;
+  --noite-900:var(--marrom)!important;
+  --noite-800:var(--bordo)!important;
+  --noite-700:#4A2630!important;
+  --noite-600:#70404A!important;
+  --roxo-700:var(--bordo)!important;
+  --roxo-600:var(--dourado-claro)!important;
+  color-scheme:dark;
+  background:var(--marrom)!important;
+  color:var(--creme-identidade)!important;
+}
+
+/* Navegação, superfícies e chamadas principais. */
+body.tema-claro header,body.tema-claro .vozbar,
+body.tema-claro .card,body.tema-claro details,
+body.tema-claro .perfil-card,body.tema-claro .oracao-hub-card,
+body.tema-claro .rosario-cabecalho {
+  background:var(--branco)!important;color:var(--marrom)!important;
+  border-color:var(--bege)!important;
+}
+body.tema-claro main {background:var(--creme-identidade)!important;color:var(--marrom)!important}
+body.tema-claro .hero,body.tema-claro .rosario-principal {
+  background:var(--vinho)!important;color:var(--branco)!important;
+}
+body.tema-claro .hero p {color:var(--creme-identidade)!important}
+body.tema-claro .btn:not(.g),body.tema-claro .btn.lg:not(.g) {
+  background:var(--vinho)!important;color:var(--branco)!important;
+}
+body.tema-claro .btn.g,body.tema-claro .ovelia-bottom-nav {
+  background:var(--bege)!important;color:var(--marrom)!important;border-color:#D1AF80!important;
+}
+body.tema-claro nav a[aria-current],body.tema-claro .ovelia-bottom-nav__item[aria-current="page"] {
+  background:var(--vinho)!important;color:var(--branco)!important;border-color:var(--dourado)!important;
+}
+body.tema-claro .tag,body.tema-claro .chip,
+body.tema-claro .oracao-hub-icone,body.tema-claro .rosario-marca {
+  background:var(--bege)!important;color:var(--marrom)!important;
+}
+body.tema-claro .tag,body.tema-claro .chip {border-color:var(--bege)!important}
+body.tema-claro .aviso,body.tema-claro .kids,body.tema-claro .kids-trilha {
+  background:var(--creme-identidade)!important;color:var(--marrom)!important;border-color:var(--dourado)!important;
+}
+body.tema-claro .rosario-eyebrow,body.tema-claro .oracao-hub-seta,
+body.tema-claro .oracao-hub-card:hover {color:var(--vinho)!important;border-color:var(--dourado)!important}
+body.tema-claro .oracao-hub-card:hover {background:var(--creme-identidade)!important}
+body.tema-claro :focus-visible {outline-color:var(--vinho-secundario)!important}
+
+/* Bíblia e conteúdos extensos mantêm superfícies claras e alto contraste. */
+body.tema-claro #biblia .biblia-leitor:not(.biblia-tema-escuro) .biblia-texto,
+body.tema-claro #biblia .biblia-leitor:not(.biblia-tema-escuro) .biblia-ajustes,
+body.tema-claro .jr-texto-biblico,body.tema-claro #palavraDiaConteudo .pd-texto {
+  background:var(--branco)!important;color:var(--marrom)!important;border-color:var(--bege)!important;
+}
+body.tema-claro #biblia .biblia-leitor:not(.biblia-tema-escuro) .biblia-par,
+body.tema-claro #biblia .biblia-leitor:not(.biblia-tema-escuro) .biblia-v,
+body.tema-claro .jr-texto-biblico,body.tema-claro .jr-verso h4 {color:var(--marrom)!important}
+body.tema-claro #biblia .biblia-leitor .biblia-n,
+body.tema-claro .jr-verso-numero {color:var(--vinho)!important}
+
+/* No tema escuro, vinho e marrom sustentam as superfícies; dourado fica em acentos. */
+body.tema-escuro header,body.tema-escuro .vozbar,
+body.tema-escuro .card,body.tema-escuro details,
+body.tema-escuro .perfil-card,body.tema-escuro .oracao-hub-card,
+body.tema-escuro .rosario-cabecalho,body.tema-escuro .ovelia-bottom-nav {
+  background:var(--bordo)!important;color:var(--creme-identidade)!important;border-color:#70404A!important;
+}
+body.tema-escuro main {background:var(--marrom)!important;color:var(--creme-identidade)!important}
+body.tema-escuro .hero,body.tema-escuro .rosario-principal,
+body.tema-escuro .btn:not(.g) {background:var(--vinho)!important;color:var(--branco)!important}
+body.tema-escuro .btn.g,body.tema-escuro .tag,body.tema-escuro .chip,
+body.tema-escuro .oracao-hub-icone,body.tema-escuro .rosario-marca {
+  background:#4A2630!important;color:var(--dourado-claro)!important;border-color:#70404A!important;
+}
+body.tema-escuro nav a[aria-current],body.tema-escuro .ovelia-bottom-nav__item[aria-current="page"] {
+  background:var(--vinho-secundario)!important;color:var(--branco)!important;border-color:var(--dourado)!important;
+}
+body.tema-escuro .aviso,body.tema-escuro .kids,body.tema-escuro .kids-trilha {
+  background:var(--bordo)!important;color:var(--creme-identidade)!important;border-color:var(--dourado)!important;
+}
+body.tema-escuro :focus-visible {outline-color:var(--dourado-claro)!important}
+body.tema-escuro #biblia .biblia-leitor:not(.biblia-tema-escuro) .biblia-texto,
+body.tema-escuro .jr-texto-biblico,body.tema-escuro #palavraDiaConteudo .pd-texto {
+  background:var(--bordo)!important;color:var(--creme-identidade)!important;border-color:#70404A!important;
+}
+body.tema-escuro #biblia .biblia-leitor .biblia-n,
+body.tema-escuro .jr-verso-numero {color:var(--dourado-claro)!important}
+
+@media(prefers-color-scheme:dark) {
+  body:not(.tema-claro):not(.tema-escuro) {
+    --bg:var(--marrom);--card:var(--bordo);--ink:var(--creme-identidade);
+    --mut:#E8C9A0;--line:#70404A;--soft:#4A2630;--gold:var(--dourado-claro);
+    --olive:var(--dourado-claro);--hero:var(--bordo);
+    color-scheme:dark;background:var(--marrom);color:var(--creme-identidade);
+  }
+}
