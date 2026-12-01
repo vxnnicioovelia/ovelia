@@ -1,12 +1,12 @@
 /* Interface e dados litúrgicos locais consultados; APIs externas não são armazenadas. */
 'use strict';
-var CACHE='ovelia-shell-v53-ove-exec-004', CACHE_LEGADO='ovelia-liturgia-legado-v1'
+var CACHE='ovelia-shell-v54-ove-exec-007', CACHE_LEGADO='ovelia-liturgia-legado-v1'
 var SHELL=[
   './','./index.html',
   './estilo.css?v=20261025-auditoria1','./favoritos.css?v=20261023-parte10','./biblia.css?v=20261024-versiculos-bpm1','./biblia-leitor.css?v=20261024-leitor-tema-global4',
   './calendario-liturgico.css?v=ove-exec-002','./navegacao-inferior.css?v=20261022-hotfix2','./identidade-visual.css?v=20261129-1',
   './inicio.css?v=ove-exec-002','./experiencia-liturgica.css?v=ove-exec-002','./estudos.css?v=20261024-versiculos-legiveis1','./ovelia-pwa.css?v=20261019-1','./ovelia-interface.css?v=20261025-auditoria1',
-  './inicio-dados.js?v=20261018-inicio1','./liturgia.js?v=20261020-liturgia11','./nucleo-liturgico.js?v=ove-exec-004','./experiencia-liturgica.js?v=ove-exec-004','./app.js?v=ove-exec-004',
+  './inicio-dados.js?v=20261018-inicio1','./liturgia.js?v=20261020-liturgia11','./nucleo-liturgico.js?v=ove-exec-004','./experiencia-liturgica.js?v=ove-exec-004','./app.js?v=ove-exec-007',
   './navegacao-inferior.js?v=ove-exec-002','./favoritos.js?v=20261023-parte10','./biblia.js?v=20261024-versiculos-bpm1','./biblia-leitor.js?v=20261025-kindle-selector-fix1',
   './calendario-liturgico.js?v=ove-exec-002','./inicio.js?v=20261024-versiculos-bpm1',
   './regras.js?v=20261019-estudos4','./trilha.js?v=20261023-modulos1',
