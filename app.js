@@ -456,6 +456,7 @@ function indisponivel(dt){var dtIso=isoDe(dt);
  var n=Math.floor((new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())-new Date(dt.getFullYear(),0,0))/86400000);renderEstudo(temasEstudo[n%temasEstudo.length],[],false);
 }
 function carregarLiturgia(isoSel){var dt=dataDeIso(isoSel)||new Date(),seq=++litSeq;isoSel=isoDe(dt);
+ window.dispatchEvent(new CustomEvent('ovelia:liturgia-data',{detail:isoSel}));
  litDia.innerHTML='';$('#litAtual').textContent='';
  litStatus.style.display='';litStatus.textContent='Buscando a liturgia de '+dt.toLocaleDateString('pt-BR')+'…';
  $('#litData').textContent=dataLonga(dt);

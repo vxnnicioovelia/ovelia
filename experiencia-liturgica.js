@@ -4,10 +4,17 @@
   if(!api)return;
   var tempo=document.getElementById('tempoAtual'),hoje=document.getElementById('santoHoje'),status=document.getElementById('santosStatus'),lista=document.getElementById('santosLista'),detalhe=document.getElementById('santoDetalhe'),busca=document.getElementById('buscaSantos');
   function msg(r){return r.estado==='offline'?'Você está offline. O acervo aprovado não está disponível neste aparelho.':'Conteúdo em revisão editorial. Ainda não há dados aprovados disponíveis.'}
+  function contexto(data){
+    api.obterDia(data).then(function(r){
+      var el=document.getElementById('litContextoNucleo'),input=document.getElementById('litDataEscolhida');if(!el||!input||input.value!==data)return;
+      if(!r.valor){el.textContent=r.estado==='pendente'?'Calendário editorial em revisão. As referências existentes aparecem abaixo.':r.estado==='offline'?'Calendário editorial não salvo neste aparelho.':'Calendário editorial indisponível para esta data.';return}
+      var d=r.valor;el.textContent=['Calendário editorial '+data,d.tempoLiturgico,d.semanaLiturgica?d.semanaLiturgica+'ª semana':null,d.corLiturgica?'Cor: '+d.corLiturgica:null,r.estado==='offline'?'Cópia salva offline':r.estado==='desatualizado'?'Cópia salva; não foi possível verificar atualização':null].filter(Boolean).join(' · ');
+    });
+  }
   function atualiza(){
     api.obterHoje().then(function(r){
       var d=r.valor;
-      tempo.textContent=d&&d.tempoLiturgico?[d.tempoLiturgico,d.semanaLiturgica?d.semanaLiturgica+'ª semana':null,d.corLiturgica?'Cor: '+d.corLiturgica:null].filter(Boolean).join(' · '):msg(r);
+      tempo.textContent=d&&d.tempoLiturgico?[d.tempoLiturgico,d.semanaLiturgica?d.semanaLiturgica+'ª semana':null,d.corLiturgica?'Cor: '+d.corLiturgica:null,r.estado==='offline'?'Cópia salva offline':r.estado==='desatualizado'?'Cópia salva; atualização não verificada':null].filter(Boolean).join(' · '):msg(r);
     });
     var p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});
     api.obterSantos(o.year+'-'+o.month+'-'+o.day).then(function(r){hoje.textContent=r.valor.length?r.valor.map(function(s){return s.nome}).join(', '):'Ainda não disponível';});
@@ -28,6 +35,8 @@
     });
   }
   busca.addEventListener('input',pesquisar);atualiza();pesquisar();
+  window.addEventListener('ovelia:liturgia-data',function(e){contexto(e.detail)});
+  contexto(document.getElementById('litDataEscolhida').value);
   window.addEventListener('online',function(){atualiza();pesquisar()});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)atualiza()});
   var painel=document.getElementById('painelTexto'),mov=document.createElement('button');
