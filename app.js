@@ -352,7 +352,7 @@ $('#buscaLivro').addEventListener('input',function(e){drawLivros(e.target.value)
    Se o arquivo do dia não existir, tenta a API comunitária ao vivo; por último, o arquivo manual liturgia.js.
    Referências e metadados podem aparecer sem o texto integral. Sem autorização editorial confirmada, a interface oferece consulta externa identificada. */
 /* Decisão do responsável pelo site: exibir o texto das leituras vindo da fonte ao vivo. Para voltar a mostrar só as referências, troque para false. */
-var LIT_MOSTRAR_TEXTO=true;
+var LIT_MOSTRAR_TEXTO=false;
 function dataHojeSaoPaulo(){var p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(p);if(m)return new Date(+m[1],+m[2]-1,+m[3],12);var parts=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),o={};parts.forEach(function(x){o[x.type]=x.value});return new Date(+o.year,+o.month-1,+o.day,12)}
 var hoje=dataHojeSaoPaulo();
 function pad2(n){return ('0'+n).slice(-2)}
@@ -391,7 +391,7 @@ function textoHtml(t){return String(t||'').split(/\n+/).map(function(p){return p
 function renderLiturgy(d,origem,dt,opts){var antiga=!!(opts&&opts.antiga),pedida=opts&&opts.pedida,leituraObj=d.leituras||{},defs=[['Primeira leitura',leituraObj.primeiraLeitura],['Salmo responsorial',leituraObj.salmo],['Segunda leitura',leituraObj.segundaLeitura],['Aclamação ao Evangelho',leituraObj.aclamacao||leituraObj.aleluia],['Evangelho',leituraObj.evangelho]];var refs=[],blocos='';
  /* Texto integral só é renderizado se o próprio registro declarar autorização e identificar a licença. */
  var textoPorLicenca=d.textoIntegralAutorizado===true&&typeof d.licencaTexto==='string'&&d.licencaTexto.trim().length>=8;
- var textoAoVivo=LIT_MOSTRAR_TEXTO&&origem==='api';
+ var textoAoVivo=false;
  var textoIntegralLiberado=textoPorLicenca||textoAoVivo;
  defs.forEach(function(def){var arr=Array.isArray(def[1])?def[1]:(def[1]?[def[1]]:[]);if(!arr.length)return;var unique=[];
   arr.forEach(function(o){var r=refLeitura(o),titulo=o&&o.titulo?(def[0]==='Evangelho'?tituloEvangelhoCorrigido(o.titulo,r):o.titulo):'';if(r&&unique.indexOf(r)<0)unique.push(r);
@@ -413,7 +413,8 @@ function renderLiturgy(d,origem,dt,opts){var antiga=!!(opts&&opts.antiga),pedida
  if(blocos&&textoPorLicenca)html+='<p class="muted-note">Texto exibido conforme a licença identificada: '+esc(d.licencaTexto)+'.</p>';
  if(blocos&&LIT_MOSTRAR_TEXTO&&origem!=='api'&&!textoPorLicenca)html+='<p class="muted-note">Nesta consulta o texto das leituras não veio junto; mostramos as referências.</p>';
  if(blocos&&textoAoVivo&&!textoPorLicenca)html+='<p class="muted-note">Texto obtido agora de um serviço externo de liturgia. Os textos litúrgicos pertencem aos seus detentores de direitos. Em caso de dúvida sobre a celebração, confirme com a sua paróquia.</p>';
- if(!textoAoVivo)html+='<p class="muted-note">As referências vêm de um serviço automático. A permissão de acesso à API não comprova, por si só, permissão para redistribuir os textos das leituras. Em caso de dúvida sobre a celebração, confirme com a sua paróquia.</p></div>';
+ if(!textoAoVivo)html+='<p class="muted-note">As referências vêm de um serviço automático. A permissão de acesso à API não comprova, por si só, permissão para redistribuir os textos das leituras. Em caso de dúvida sobre a celebração, confirme com a sua paróquia.</p>';
+ html+='</div>';
  litDia.innerHTML=html;litStatus.style.display='none';
  if(antiga){var rt=$('#litTentarNovamente');if(rt&&pedida)rt.addEventListener('click',function(){carregarLiturgia(isoDe(pedida))})}
  if(!antiga&&isoDe(dt)===iso)$('#homeLit').textContent=celebracao+(cor?' · '+cor:'')+'. Toque para consultar os dados e referências da liturgia de hoje.';

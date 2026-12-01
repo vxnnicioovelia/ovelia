@@ -69,6 +69,14 @@ body.perfil-senior .senior-help{margin-top:16px}
 @media(max-width:600px){.home-saudacao{gap:14px;border-radius:22px}.home-mascotes{flex-basis:136px;width:136px}.home-ovelha{width:136px}.home-pomba{width:48px}.home-atalho{padding:12px}.kids-creativity-hero{align-items:flex-start;padding:17px;gap:12px}.kids-creativity-symbol{width:52px;height:52px;flex-basis:52px;border-radius:16px;font-size:1.7rem}}
 @media(prefers-reduced-motion:reduce){.home-atalho{transition:none}.home-atalho:hover{transform:none}}
 
+/* Movimento sutil dos mascotes existentes, respeitando a preferência do aparelho. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-ovelha { animation: ovelia-respirar 5s ease-in-out infinite; transform-origin: center bottom; }
+  .home-pomba { animation: ovelia-flutuar 4s ease-in-out infinite; }
+}
+@keyframes ovelia-respirar { 50% { transform: translateY(-3px); } }
+@keyframes ovelia-flutuar { 50% { transform: translateY(-5px); } }
+
 /* Início: atalhos únicos em grade responsiva e cartão diário só quando os dados chegaram. */
 .home-para-hoje[hidden]{display:none!important}
 .home-para-hoje{margin:1rem 0;padding:clamp(16px,4vw,24px);border-radius:var(--raio-lg,20px)}
