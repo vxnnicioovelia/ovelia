@@ -71,10 +71,10 @@ body.perfil-senior .senior-help{margin-top:16px}
 
 /* Movimento sutil dos mascotes existentes, respeitando a preferência do aparelho. */
 @media (prefers-reduced-motion: no-preference) {
-  .home-ovelha { animation: ovelia-respirar 5s ease-in-out infinite; transform-origin: center bottom; }
-  .home-pomba { animation: ovelia-flutuar 4s ease-in-out infinite; }
+  .home-ovelha { animation: ovelia-respirar 4s ease-in-out infinite; transform-origin: center bottom; }
+  .home-pomba { animation: ovelia-flutuar 5s ease-in-out infinite; }
 }
-@keyframes ovelia-respirar { 50% { transform: translateY(-3px); } }
+@keyframes ovelia-respirar { 50% { transform: scale(1.035); } }
 @keyframes ovelia-flutuar { 50% { transform: translateY(-5px); } }
 
 /* Início: atalhos únicos em grade responsiva e cartão diário só quando os dados chegaram. */

@@ -26,14 +26,15 @@
 <link rel="stylesheet" href="estilo.css?v=20261025-auditoria1">
 <link rel="stylesheet" href="biblia.css?v=20261024-versiculos-bpm1">
 <link rel="stylesheet" href="biblia-leitor.css?v=20261024-leitor-tema-global4">
-<link rel="stylesheet" href="calendario-liturgico.css?v=ove-exec-001">
+<link rel="stylesheet" href="calendario-liturgico.css?v=ove-exec-002">
 <link rel="stylesheet" href="navegacao-inferior.css?v=20261022-hotfix2">
 <link rel="stylesheet" href="favoritos.css?v=20261023-parte10">
-<link rel="stylesheet" href="inicio.css?v=ove-exec-001">
+<link rel="stylesheet" href="inicio.css?v=ove-exec-002">
 <link rel="stylesheet" href="estudos.css?v=20261024-versiculos-legiveis1">
 <link rel="stylesheet" href="./ovelia-pwa.css?v=20261019-1">
 <link rel="stylesheet" href="./ovelia-interface.css?v=20261025-auditoria1">
 <link rel="stylesheet" href="./identidade-visual.css?v=20261129-1">
+<link rel="stylesheet" href="./experiencia-liturgica.css?v=ove-exec-002">
 </head>
 <body>
 <div id="perfilInicio" class="perfil-overlay" role="dialog" aria-modal="true" aria-labelledby="perfilTitulo" aria-describedby="perfilIntro" hidden>
@@ -103,6 +104,9 @@
     <div class="home-continuar-itens" id="homeContinuarItens"></div>
     <p class="home-continuar-aviso" id="homeContinuarAviso">Seu progresso fica salvo somente neste aparelho e navegador.</p>
   </section>
+  <section class="liturgico-resumo" aria-labelledby="tempoTitulo"><span>CAMINHO LITÚRGICO</span><h2 id="tempoTitulo">Tempo litúrgico</h2><p id="tempoAtual" role="status">Preparando o conteúdo…</p><a class="btn" href="#liturgia">Ver calendário</a></section>
+  <a class="home-atalho" href="#liturgia"><span class="home-atalho-icone" aria-hidden="true">✦</span><span><strong>Liturgia Diária</strong><small>Consultar as leituras e a celebração</small></span><span class="home-chevron" aria-hidden="true">›</span></a>
+  <a class="home-atalho" href="#santos"><span class="home-atalho-icone" aria-hidden="true">✧</span><span><strong>Santo do Dia</strong><small id="santoHoje">Consultando o acervo</small></span><span class="home-chevron" aria-hidden="true">›</span></a>
   <section class="card palavra-dia" aria-labelledby="palavraDiaTitulo">
     <div class="pd-topo"><h2 id="palavraDiaTitulo">Palavra do dia</h2><span class="pd-data" id="palavraDiaData"></span></div>
     <div id="palavraDiaConteudo"><p class="pd-sub">Uma palavra de esperança para acompanhar seu dia</p></div>
@@ -150,6 +154,10 @@
 </section>
 
 <!-- BÍBLIA -->
+<section class="pg" id="santos">
+<h2>Biblioteca de Santos</h2>
+<div class="card"><p>Conheça os santos disponíveis no acervo da Ovelia.</p><label for="buscaSantos">Buscar por nome</label><input id="buscaSantos" type="search" autocomplete="off" placeholder="Nome do santo"><p id="santosStatus" role="status" aria-live="polite">Preparando o conteúdo…</p><div id="santosLista"></div><div id="santoDetalhe" hidden></div></div>
+</section>
 <section class="pg" id="biblia">
 <h2>Bíblia</h2>
 <div class="biblia-licenca-nota" role="note">
@@ -498,13 +506,15 @@
 <footer><p style="margin:0 auto;max-width:none">Ovelia · Criado por Vxnnicio · © <span id="ano"></span></p><p style="margin:8px auto 0;max-width:none"><a href="https://www.instagram.com/oveliaoficial/" target="_blank" rel="noopener noreferrer">Instagram oficial @oveliaoficial ↗</a></p></footer>
 <script src="inicio-dados.js?v=20261018-inicio1"></script>
 <script src="liturgia.js?v=20261020-liturgia11"></script>
-<script src="app.js?v=ove-exec-001"></script>
-<script src="navegacao-inferior.js?v=20261023-parte8" defer></script>
+<script src="nucleo-liturgico.js?v=ove-exec-002"></script>
+<script src="app.js?v=ove-exec-002"></script>
+<script src="navegacao-inferior.js?v=ove-exec-002" defer></script>
 <script src="biblia.js?v=20261024-versiculos-bpm1"></script>
 <script src="biblia-leitor.js?v=20261025-kindle-selector-fix1"></script>
 <script src="favoritos.js?v=20261023-parte10"></script>
-<script src="calendario-liturgico.js?v=ove-exec-001"></script>
+<script src="calendario-liturgico.js?v=ove-exec-002"></script>
 <script src="inicio.js?v=20261024-versiculos-bpm1"></script>
+<script src="experiencia-liturgica.js?v=ove-exec-002" defer></script>
 <script src="regras.js?v=20261019-estudos4"></script>
 <script src="trilha.js?v=20261023-modulos1"></script>
 <script src="progresso.js?v=20261023-modulos1"></script>

@@ -12,6 +12,9 @@
 .cal-mensal-dia.selecionado{background:var(--olive, var(--roxo-700));color:var(--on-olive,var(--branco));border-color:var(--olive, var(--roxo-700))}
 body.tema-escuro .cal-mensal-dia.selecionado{color:#321A16}
 .cal-mensal-dia.vazio{visibility:hidden}
+.cal-mensal-grade.em-lista{grid-template-columns:1fr}
+.cal-mensal-grade.em-lista .cal-mensal-dia-semana,.cal-mensal-grade.em-lista .cal-mensal-dia.vazio{display:none}
+.cal-mensal-grade.em-lista .cal-mensal-dia{text-align:left;padding:10px 14px;min-height:48px}
 .cal-mensal-legenda{font-size:.86rem;color:var(--mut, var(--cinza-600));margin:.75rem 0 0}
 @media(max-width:420px){.cal-mensal{padding:.7rem}.cal-mensal-grade{gap:.2rem}.cal-mensal-dia{min-height:38px;font-size:.9rem}.cal-mensal-nav{width:100%}.cal-mensal-nav select{flex:1}}
 @media(prefers-reduced-motion:reduce){.cal-mensal *{scroll-behavior:auto!important;transition:none!important}}

@@ -1,0 +1,16 @@
+.liturgico-resumo{padding:20px;border-radius:16px;background:#4A0018;color:#FFF1DC}
+body,button,input,select,textarea,h1,h2,h3,h4{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.liturgico-resumo h2,.liturgico-resumo p{color:#FFF1DC}
+.liturgico-resumo>span{color:#F4C76B;font-size:.8rem;font-weight:700;letter-spacing:.06em}
+.liturgico-resumo .btn{background:#F4C76B;color:#321A16;border-color:#F4C76B}
+#buscaSantos{display:block;width:100%;max-width:32rem;min-height:48px;margin:.5rem 0;font:inherit}
+.santo-item{display:block;width:100%;text-align:left;margin:.5rem 0;min-height:48px}
+.mascotes-parados .home-ovelha,.mascotes-parados .home-pomba{animation:none!important}
+.home-mascotes.fora-de-tela .home-ovelha,.home-mascotes.fora-de-tela .home-pomba{animation-play-state:paused}
+body.perfil-senior .home-ovelha,body.perfil-senior .home-pomba{animation:none}
+body.perfil-kids .ovelia-bottom-nav__item,body.perfil-senior .ovelia-bottom-nav__item{min-height:56px}
+.ovelia-bottom-nav{background:#800020!important;border-color:#4A0018!important}
+.ovelia-bottom-nav__item{color:#FFF1DC!important}
+.ovelia-bottom-nav__item[aria-current="page"]{background:#4A0018!important;color:#F4C76B!important;box-shadow:inset 0 -3px 0 #F4C76B!important}
+.ovelia-bottom-nav__item:focus-visible{outline-color:#F4C76B!important}
+@media(max-width:600px){.liturgico-resumo{padding:16px}}

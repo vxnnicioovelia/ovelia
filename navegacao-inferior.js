@@ -33,14 +33,14 @@
     var p=profile();
     if(p==='kids')return [item('home','Início','home'),item('infantil','Histórias','infantil'),item('criatividade','Criar','criatividade'),item('oracoes','Orações','oracoes'),item('mais','Mais','mais')];
     if(p==='senior')return [item('home','Início','home'),item('liturgia','Liturgia','liturgia'),item('biblia','Bíblia','biblia'),item('oracoes','Orações','oracoes'),item('mais','Mais','mais')];
-    return [item('home','Início','home'),item('liturgia','Liturgia','liturgia'),item('biblia','Bíblia','biblia'),item('oracoes','Oração','oracoes'),item('estudos','Estudos','estudos'),item('mais','Mais','mais')];
+    return [item('home','Início','home'),item('biblia','Bíblia','biblia'),item('terco','Terço','terco'),item('mais','Menu','mais')];
   }
-  function currentId(){var id=(location.hash||'#home').slice(1)||'home';if(profile()==='kids'&&['liturgia','terco','estudos','biblia','sobre'].indexOf(id)>=0)return 'home';if(id==='terco')id='oracoes';if(!document.querySelector('section.pg[id="'+id.replace(/"/g,'')+'"]'))return 'home';return id}
+  function currentId(){var id=(location.hash||'#home').slice(1)||'home';if(profile()==='kids'&&['liturgia','santos','terco','estudos','biblia','sobre'].indexOf(id)>=0)return 'home';if(profile()==='senior'&&id==='terco')id='oracoes';if(!document.querySelector('section.pg[id="'+id.replace(/"/g,'')+'"]'))return 'home';return id}
   function render(){
     var id=currentId(),items=destinations();
     inner.style.gridTemplateColumns='repeat('+items.length+', minmax(0, 1fr))';nav.setAttribute('data-perfil',profile());
     inner.innerHTML=items.map(function(d){
-      if(d.id==='mais')return '<button type="button" class="ovelia-bottom-nav__item ovelia-bottom-nav__more" aria-label="Mais opções de navegação" aria-controls="menu" aria-expanded="'+(menu.classList.contains('open')?'true':'false')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+icons.mais+'</svg><span>Mais</span></button>';
+      if(d.id==='mais')return '<button type="button" class="ovelia-bottom-nav__item ovelia-bottom-nav__more" aria-label="Mais opções de navegação" aria-controls="menu" aria-expanded="'+(menu.classList.contains('open')?'true':'false')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+icons.mais+'</svg><span>'+d.label+'</span></button>';
       return '<a class="ovelia-bottom-nav__item" href="#'+d.id+'"'+(id===d.id?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+icons[d.icon]+'</svg><span>'+d.label+'</span></a>';
     }).join('');
     var more=inner.querySelector('.ovelia-bottom-nav__more');
