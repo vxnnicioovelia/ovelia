@@ -9,7 +9,7 @@ body.tema-claro #home .home-ovelha,body.tema-claro #home .home-pomba,body.tema-e
 /* O movimento do corpo inteiro da ovelha fica desativado até existir animação articulada aprovada. */
 #home .home-ovelha{animation:none!important}
 body.pagina-oculta .home-ovelha,body.pagina-oculta .home-pomba{animation-play-state:paused}
-@media(min-width:900px){header nav[aria-label="Menu principal"]:not(.menu-aberto){display:none}}
+header nav[aria-label="Menu principal"]:not(.menu-aberto){display:none}
 .onda1-dia{margin:0;color:var(--ink);font-weight:600}
 .onda1-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .onda1-grade a{display:flex;align-items:center;gap:10px;min-height:56px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none}
@@ -26,3 +26,13 @@ header nav.menu-aberto #menu.open{display:flex;position:static;flex-direction:co
 header nav.menu-aberto #menu a{display:flex;align-items:center;min-height:48px}
 /* A barra clara usa fundo bege: rótulos escuros mantêm leitura e contraste. */
 body.tema-claro .ovelia-bottom-nav__item:not([aria-current="page"]){color:#321A16!important}
+body.tema-escuro .skip{background:#F4C76B;color:#321A16!important}
+#homeLit{min-height:3.1em}
+#home .home-ovelha{height:auto;aspect-ratio:485/640}
+#home .home-pomba{height:auto;aspect-ratio:425/520}
+#palavraDiaConteudo{min-height:12rem}
+#resumoTempo:not([hidden]){min-height:4rem}
+#homeContinuarCard:not([hidden]){min-height:8rem}
+body[class*="perfil-"] #perfilAtual{min-height:3.2em}
+.onda1-secundario{display:grid;grid-template-columns:1fr}
+@media(max-width:600px){#home .home-saudacao{min-height:220px}}

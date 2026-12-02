@@ -32,9 +32,10 @@
 <link rel="stylesheet" href="./ovelia-interface.css?v=20261025-auditoria1">
 <link rel="stylesheet" href="./identidade-visual.css?v=20261129-1">
 <link rel="stylesheet" href="./experiencia-liturgica.css?v=ove-exec-002">
-<link rel="stylesheet" href="./ovelia-onda1.css?v=4">
+<link rel="stylesheet" href="./ovelia-onda1.css?v=6">
 </head>
 <body>
+<script>(function(){try{var p=localStorage.getItem('ovelia-perfil'),m={easy:'senior','60+':'senior','60':'senior',idoso:'senior',normal:'adult',adulto:'adult',infantil:'kids',crianca:'kids','criança':'kids'};p=m[p]||p;if(['adult','kids','senior'].indexOf(p)>=0)document.body.classList.add('perfil-'+p);var n=Number(localStorage.getItem('ovelia-letra'))||0;if(p==='senior')n=Math.max(1,n);if(n===1||n===2)document.body.classList.add('t'+n);if(localStorage.getItem('ovelia-contraste')==='1')document.body.classList.add('contraste');var t=localStorage.getItem('ovelia-tema');if(t!=='dark'&&t!=='light')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.body.classList.add(t==='dark'?'tema-escuro':'tema-claro')}catch(e){}})();</script>
 <div id="perfilInicio" class="perfil-overlay" role="dialog" aria-modal="true" aria-labelledby="perfilTitulo" aria-describedby="perfilIntro" hidden>
   <div class="perfil-card">
     <img class="perfil-logo" src="icone-128.png" width="64" height="64" alt="">
@@ -79,6 +80,7 @@
 <button class="btn" id="vozTestar" type="button">▶ Testar voz</button><p class="muted-note">Toque em “Testar voz” para confirmar o áudio antes de ouvir uma página inteira.</p><label for="vozVel">Velocidade da leitura</label><input type="range" id="vozVel" min="0.6" max="1.4" step="0.05" value="0.85"></div>
 <p id="vozStatus" role="status" aria-live="polite" style="margin:6px 0 0;color:var(--mut);font-size:.9rem"></p>
 </div></div>
+<script>if(document.body.classList.contains('perfil-senior'))document.getElementById('vozControles').hidden=false;</script>
 
 <!-- INÍCIO -->
 <section class="pg on" id="home">
@@ -89,20 +91,12 @@
   </div>
   <div class="card kids-message"><h2>Uma lembrança para hoje 💛</h2><p id="kidsMsgDia">Deus ama você. Seja gentil, diga a verdade e, quando errar, peça desculpas e tente de novo.</p><p><b>Desafio:</b> <span id="kidsDesafioDia">faça hoje uma coisa boa por alguém da sua família.</span></p></div>
 </div>
-<div class="profile-home senior-home" id="seniorHome" hidden>
-  <div class="card senior-help"><h2>Precisa de ajuda?</h2><ol><li>Use a barra de baixo para ir à Liturgia, à Bíblia ou às orações. O toque em “Mais” mostra o restante.</li><li>Use o botão “Aumentar texto” se quiser letras maiores.</li><li>Toque em “Ouvir esta página” para escutar o conteúdo disponível.</li></ol><button class="btn g lg" type="button" id="seniorVoiceHelp">🔊 Ouvir estas orientações</button></div>
-</div>
+<script>if(document.body.classList.contains('perfil-kids'))document.getElementById('kidsHome').hidden=false;</script>
 <div class="home-novo" id="homeNovo">
   <div class="home-saudacao">
     <div class="home-mascotes"><picture><source srcset="assets/personagens/ovelhinha/com-biblia.webp" type="image/webp"><img class="home-ovelha" src="ovelha-biblia.png" width="485" height="640" decoding="async" alt="Ovelinha, mascote da Ovelia, abraçando uma Bíblia"></picture><picture><source srcset="assets/personagens/pombinha/completa.webp" type="image/webp"><img class="home-pomba" src="pomba.png" width="425" height="520" decoding="async" alt="" aria-hidden="true"></picture></div>
     <div class="home-texto"><h1 id="homeSaudacao">Olá!</h1><p id="homeMsg">Que bom ter você aqui! Reserve alguns minutos para se aproximar de Deus.</p><p class="home-data" id="homeData"></p></div>
   </div>
-  <section class="card home-continuar" id="homeContinuarCard" aria-labelledby="homeContinuarTitulo" hidden>
-    <div class="pd-topo"><h2 id="homeContinuarTitulo">Continuar de onde parei</h2></div>
-    <div class="home-continuar-itens" id="homeContinuarItens"></div>
-    <p class="home-continuar-aviso" id="homeContinuarAviso">Seu progresso fica salvo somente neste aparelho e navegador.</p>
-  </section>
-  <section class="liturgico-resumo" id="resumoTempo" aria-labelledby="tempoTitulo" hidden><h2 id="tempoTitulo">Tempo litúrgico</h2><p id="tempoAtual" role="status"></p></section>
   <p class="onda1-dia" id="homeLit"></p>
   <nav class="onda1-grade" aria-label="Acessos principais">
     <a href="#liturgia"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18"/></svg><strong>Liturgia</strong></a>
@@ -111,10 +105,19 @@
     <a href="#oracoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg><strong>Orações</strong></a>
   </nav>
   <nav class="onda1-secundario" aria-label="Mais caminhos"><a href="#estudos">Estudos</a><a href="#santos">Santo do Dia <span id="santoHoje"></span></a><a href="#favoritos">Favoritos</a></nav>
+  <section class="liturgico-resumo" id="resumoTempo" aria-labelledby="tempoTitulo" hidden><h2 id="tempoTitulo">Tempo litúrgico</h2><p id="tempoAtual" role="status"></p></section>
+  <section class="card home-continuar" id="homeContinuarCard" aria-labelledby="homeContinuarTitulo" hidden>
+    <div class="pd-topo"><h2 id="homeContinuarTitulo">Continuar de onde parei</h2></div>
+    <div class="home-continuar-itens" id="homeContinuarItens"></div>
+    <p class="home-continuar-aviso" id="homeContinuarAviso">Seu progresso fica salvo somente neste aparelho e navegador.</p>
+  </section>
   <section class="card palavra-dia" aria-labelledby="palavraDiaTitulo">
     <div class="pd-topo"><h2 id="palavraDiaTitulo">Palavra do dia</h2><span class="pd-data" id="palavraDiaData"></span></div>
     <div id="palavraDiaConteudo"><p class="pd-sub">Uma palavra de esperança para acompanhar seu dia</p></div>
   </section>
+</div>
+<div class="profile-home senior-home" id="seniorHome" hidden>
+  <div class="card senior-help"><h2>Precisa de ajuda?</h2><ol><li>Use a barra de baixo para ir à Liturgia, à Bíblia ou às orações. O toque em “Mais” mostra o restante.</li><li>Use o botão “Aumentar texto” se quiser letras maiores.</li><li>Toque em “Ouvir esta página” para escutar o conteúdo disponível.</li></ol><button class="btn g lg" type="button" id="seniorVoiceHelp">🔊 Ouvir estas orientações</button></div>
 </div>
 
 <div class="card ovelia-install-card">
@@ -504,20 +507,20 @@
 <footer><p style="margin:0 auto;max-width:none">Ovelia · Criado por Vxnnicio · © <span id="ano"></span></p><p style="margin:8px auto 0;max-width:none"><a href="https://www.instagram.com/oveliaoficial/" target="_blank" rel="noopener noreferrer">Instagram oficial @oveliaoficial ↗</a></p></footer>
 <script src="inicio-dados.js?v=20261018-inicio1"></script>
 <script src="liturgia.js?v=20261020-liturgia11"></script>
-<script src="rotas-onda1.js?v=1"></script>
+<script src="rotas-onda1.js?v=2"></script>
 <script src="nucleo-liturgico.js?v=ove-exec-004"></script>
 <script src="app.js?v=ove-rotas1"></script>
-<script src="navegacao-inferior.js?v=ove-rotas1" defer></script>
+<script src="navegacao-inferior.js?v=ove-rotas2" defer></script>
 <script src="biblia.js?v=20261024-versiculos-bpm1"></script>
 <script src="biblia-leitor.js?v=20261025-kindle-selector-fix1"></script>
 <script src="favoritos.js?v=20261023-parte10"></script>
 <script src="calendario-liturgico.js?v=ove-exec-002"></script>
-<script src="inicio.js?v=ove-onda1"></script>
 <script src="experiencia-liturgica.js?v=ove-onda1" defer></script>
 <script src="regras.js?v=20261019-estudos4"></script>
 <script src="trilha.js?v=20261023-modulos1"></script>
 <script src="progresso.js?v=20261023-modulos1"></script>
 <script src="interface.js?v=20261024-versiculos-bpm1"></script>
+<script src="inicio.js?v=ove-cls1"></script>
 
 <script src="./ovelia-kids.js?v=20261022-usabilidade2"></script>
 <script src="./ovelia-pwa.js?v=20261019-2"></script>

@@ -1,14 +1,14 @@
 /* Interface e dados litúrgicos locais consultados; APIs externas não são armazenadas. */
 'use strict';
-var CACHE='ovelia-shell-v59-ove-contraste', CACHE_LEGADO='ovelia-liturgia-legado-v1'
+var CACHE='ovelia-shell-v62-ove-cls', CACHE_LEGADO='ovelia-liturgia-legado-v1'
 var SHELL=[
   './','./index.html',
   './estilo.css?v=20261025-auditoria1','./favoritos.css?v=20261023-parte10','./biblia.css?v=20261024-versiculos-bpm1','./biblia-leitor.css?v=20261024-leitor-tema-global4',
   './calendario-liturgico.css?v=ove-exec-002','./navegacao-inferior.css?v=20261022-hotfix2','./identidade-visual.css?v=20261129-1',
-  './inicio.css?v=ove-exec-002','./experiencia-liturgica.css?v=ove-exec-002','./ovelia-onda1.css?v=4','./estudos.css?v=20261024-versiculos-legiveis1','./ovelia-pwa.css?v=20261019-1','./ovelia-interface.css?v=20261025-auditoria1',
-  './inicio-dados.js?v=20261018-inicio1','./liturgia.js?v=20261020-liturgia11','./rotas-onda1.js?v=1','./nucleo-liturgico.js?v=ove-exec-004','./experiencia-liturgica.js?v=ove-onda1','./app.js?v=ove-rotas1',
-  './navegacao-inferior.js?v=ove-rotas1','./favoritos.js?v=20261023-parte10','./biblia.js?v=20261024-versiculos-bpm1','./biblia-leitor.js?v=20261025-kindle-selector-fix1',
-  './calendario-liturgico.js?v=ove-exec-002','./inicio.js?v=ove-onda1',
+  './inicio.css?v=ove-exec-002','./experiencia-liturgica.css?v=ove-exec-002','./ovelia-onda1.css?v=6','./estudos.css?v=20261024-versiculos-legiveis1','./ovelia-pwa.css?v=20261019-1','./ovelia-interface.css?v=20261025-auditoria1',
+  './inicio-dados.js?v=20261018-inicio1','./liturgia.js?v=20261020-liturgia11','./rotas-onda1.js?v=2','./nucleo-liturgico.js?v=ove-exec-004','./experiencia-liturgica.js?v=ove-onda1','./app.js?v=ove-rotas1',
+  './navegacao-inferior.js?v=ove-rotas2','./favoritos.js?v=20261023-parte10','./biblia.js?v=20261024-versiculos-bpm1','./biblia-leitor.js?v=20261025-kindle-selector-fix1',
+  './calendario-liturgico.js?v=ove-exec-002','./inicio.js?v=ove-cls1',
   './regras.js?v=20261019-estudos4','./trilha.js?v=20261023-modulos1',
   './progresso.js?v=20261023-modulos1','./licoes-001-010.js?v=20261023-modulos1',
   './interface.js?v=20261024-versiculos-bpm1','./licoes-011-020.js?v=20261023-modulos1','./ovelia-pwa.js?v=20261019-2','./ovelia-kids.js?v=20261022-usabilidade2',
@@ -46,13 +46,13 @@ self.addEventListener('fetch',function(event){
     event.respondWith(fetch(req).then(function(response){
       if(response&&response.ok){var copy=response.clone();caches.open(CACHE).then(function(cache){cache.put('./index.html',copy);});}
       return response;
-    }).catch(function(){return caches.match(req).then(function(hit){return hit||caches.match('./index.html')||caches.match('./');});}));
+    }).catch(function(){return caches.open(CACHE).then(function(cache){return cache.match(req).then(function(hit){return hit||cache.match('./index.html').then(function(index){return index||cache.match('./');});});});}));
     return;
   }
   if(/\.(?:css|js|png|webp|webmanifest|svg|woff2?)$/i.test(url.pathname)){
     event.respondWith(fetch(req).then(function(response){
       if(response&&response.ok){var copy=response.clone();caches.open(CACHE).then(function(cache){cache.put(req,copy);});}
       return response;
-    }).catch(function(){return caches.match(req);}));
+    }).catch(function(){return caches.open(CACHE).then(function(cache){return cache.match(req).then(function(hit){return hit||caches.match(req);});});}));
   }
 });
