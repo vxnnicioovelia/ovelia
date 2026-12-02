@@ -95,7 +95,7 @@ window.OveliaMainMenu={toggle:toggleMainMenu,close:function(){toggleMainMenu(fal
 renderMenu();
 if(!profile){perfilInicio.hidden=false;var firstProfile=$('[data-profile]',perfilInicio);if(firstProfile)firstProfile.focus()}
 function show(first){
-  var id=location.hash.slice(1);if(!$('section.pg[id="'+id+'"]'))id='home';
+  var rota=window.OveliaRotas?window.OveliaRotas.analisar(location.hash):{id:location.hash.slice(1),partes:[]},id=rota.id;if(!$('section.pg[id="'+id+'"]'))id='home';
   if(profile==='kids'&&['liturgia','santos','terco','rosario','estudos','biblia','sobre'].indexOf(id)>=0){id='home';if(location.hash!=='#home')history.replaceState(null,'',location.pathname+location.search+'#home');}
   $$('section.pg').forEach(function(s){s.classList.toggle('on',s.id===id)});
   $$('#menu a').forEach(function(a){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -104,6 +104,8 @@ function show(first){
   window.scrollTo(0,0);
   var t=PAGES.filter(function(p){return p[0]===id})[0],subTitles={terco:'Terço guiado',rosario:'Santo Rosário'};document.title=(id==='home'?(profile==='kids'?'Pequenas Ovelias — histórias e orações':profile==='senior'?'Ovelias Sábias — fé e oração':'Ovelia — Bíblia, Liturgia Diária e orações católicas'):((t?t[1]:subTitles[id]||id)+' — Ovelia'));
   if(!first){var h=$('#'+id+' h1,#'+id+' h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
+  if(id==='liturgia'&&rota.partes[0]&&/^\d{4}-\d{2}-\d{2}$/.test(rota.partes[0])){var data=$('#litDataEscolhida');if(data&&dataDeIso(rota.partes[0])){data.value=rota.partes[0];data.dispatchEvent(new Event('change',{bubbles:true}))}}
+  if(id==='biblia'&&rota.partes.length>=2&&/^[A-Z0-9]{2,4}$/i.test(rota.partes[0])&&/^\d+$/.test(rota.partes[1])){var livro=rota.partes[0].toUpperCase(),cap=+rota.partes[1];setTimeout(function(){if(window.OVELIA_BIBLIA)window.OVELIA_BIBLIA.abrir(livro,cap)},100)}
 }
 window.addEventListener('hashchange',function(){show(false)});
 document.addEventListener('click',function(e){
