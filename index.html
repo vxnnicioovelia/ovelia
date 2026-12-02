@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="./ovelia-interface.css?v=20261025-auditoria1">
 <link rel="stylesheet" href="./identidade-visual.css?v=20261129-1">
 <link rel="stylesheet" href="./experiencia-liturgica.css?v=ove-exec-002">
-<link rel="stylesheet" href="./ovelia-onda1.css?v=6">
+<link rel="stylesheet" href="./ovelia-onda1.css?v=9">
 </head>
 <body>
 <script>(function(){try{var p=localStorage.getItem('ovelia-perfil'),m={easy:'senior','60+':'senior','60':'senior',idoso:'senior',normal:'adult',adulto:'adult',infantil:'kids',crianca:'kids','criança':'kids'};p=m[p]||p;if(['adult','kids','senior'].indexOf(p)>=0)document.body.classList.add('perfil-'+p);var n=Number(localStorage.getItem('ovelia-letra'))||0;if(p==='senior')n=Math.max(1,n);if(n===1||n===2)document.body.classList.add('t'+n);if(localStorage.getItem('ovelia-contraste')==='1')document.body.classList.add('contraste');var t=localStorage.getItem('ovelia-tema');if(t!=='dark'&&t!=='light')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.body.classList.add(t==='dark'?'tema-escuro':'tema-claro')}catch(e){}})();</script>
@@ -80,7 +80,6 @@
 <button class="btn" id="vozTestar" type="button">▶ Testar voz</button><p class="muted-note">Toque em “Testar voz” para confirmar o áudio antes de ouvir uma página inteira.</p><label for="vozVel">Velocidade da leitura</label><input type="range" id="vozVel" min="0.6" max="1.4" step="0.05" value="0.85"></div>
 <p id="vozStatus" role="status" aria-live="polite" style="margin:6px 0 0;color:var(--mut);font-size:.9rem"></p>
 </div></div>
-<script>if(document.body.classList.contains('perfil-senior'))document.getElementById('vozControles').hidden=false;</script>
 
 <!-- INÍCIO -->
 <section class="pg on" id="home">
@@ -507,9 +506,9 @@
 <footer><p style="margin:0 auto;max-width:none">Ovelia · Criado por Vxnnicio · © <span id="ano"></span></p><p style="margin:8px auto 0;max-width:none"><a href="https://www.instagram.com/oveliaoficial/" target="_blank" rel="noopener noreferrer">Instagram oficial @oveliaoficial ↗</a></p></footer>
 <script src="inicio-dados.js?v=20261018-inicio1"></script>
 <script src="liturgia.js?v=20261020-liturgia11"></script>
-<script src="rotas-onda1.js?v=2"></script>
+<script src="rotas-onda1.js?v=3"></script>
 <script src="nucleo-liturgico.js?v=ove-exec-004"></script>
-<script src="app.js?v=ove-rotas1"></script>
+<script src="app.js?v=ove-onda1-final"></script>
 <script src="navegacao-inferior.js?v=ove-rotas2" defer></script>
 <script src="biblia.js?v=20261024-versiculos-bpm1"></script>
 <script src="biblia-leitor.js?v=20261025-kindle-selector-fix1"></script>

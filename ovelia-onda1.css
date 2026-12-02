@@ -35,4 +35,8 @@ body.tema-escuro .skip{background:#F4C76B;color:#321A16!important}
 #homeContinuarCard:not([hidden]){min-height:8rem}
 body[class*="perfil-"] #perfilAtual{min-height:3.2em}
 .onda1-secundario{display:grid;grid-template-columns:1fr}
-@media(max-width:600px){#home .home-saudacao{min-height:220px}}
+@media(max-width:600px){#home .home-saudacao{min-height:280px}}
+@media(max-width:360px){#home .home-saudacao{min-height:340px}}
+body.perfil-senior .onda1-grade{grid-template-columns:1fr}
+body.perfil-senior .voz-toggle{display:inline-block}
+body.perfil-senior .voz-controles[hidden]{display:none}

@@ -28,7 +28,7 @@ function setProfileControls(){
   var contrasteTopo=$('#aCont');if(contrasteTopo){contrasteTopo.textContent=senior?'Alto contraste':'Contraste';contrasteTopo.setAttribute('aria-label','Ativar ou desativar alto contraste');}
   var compact=profile==='adult';
   var voicePanel=$('#vozControles'),voiceToggle=$('#vozToggle');
-  if(voicePanel&&voiceToggle){voicePanel.hidden=profile!=='senior';voicePanel.classList.remove('voz-aberto');voiceToggle.setAttribute('aria-expanded','false')}
+  if(voicePanel&&voiceToggle){voicePanel.hidden=true;voicePanel.classList.remove('voz-aberto');voiceToggle.setAttribute('aria-expanded','false')}
   $('#textoBtn').hidden=false;$('#temaBtn').hidden=false;
   var contrasteTopo=$('#aCont');if(contrasteTopo)contrasteTopo.hidden=true;
   $('#perfilBtn').hidden=false; /* Kids precisa sempre ter caminho de volta. */
