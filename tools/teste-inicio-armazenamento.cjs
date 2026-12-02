@@ -1,0 +1,22 @@
+const fs = require('fs'), vm = require('vm'), assert = require('assert');
+const source = fs.readFileSync(process.argv[2] || 'inicio.js', 'utf8');
+let reads = 0, interval, hash, visibility;
+const records = {};
+for (let i = 0; i < 500; i++) records['ovelia-biblia-posicao-v1-' + String(i).padStart(3, '0')] = '{invalid';
+records['ovelia-biblia-posicao-v1-000'] = JSON.stringify({code:'GEN',chapter:3});
+const localStorage = {get length(){return Object.keys(records).length},key(i){return Object.keys(records)[i]},getItem(k){reads++;return records[k] || null}};
+function element(){return {hidden:false,children:[],value:'',classList:{contains(){return false}},set textContent(v){this.value=v;this.children=[]},get textContent(){return this.value},setAttribute(){},appendChild(x){this.children.push(x)},addEventListener(){}}}
+const card=element(), items=element(), elements={homeContinuarCard:card,homeContinuarItens:items};
+const document={hidden:false,body:{classList:{contains(){return false}}},getElementById(id){return elements[id]||null},createElement:element,addEventListener(name,fn){if(name==='visibilitychange')visibility=fn}};
+const window={OveliaInicioDados:{},OVELIA_BIBLIA:{books:[{code:'GEN',name:'Gênesis',chapters:50}]},addEventListener(name,fn){if(name==='hashchange')hash=fn}};
+const ctx={window,document,localStorage,Date,JSON,Math,Object,Number,String,Array,setInterval(fn){interval=fn},setTimeout(){},location:{hash:''}};
+const start=process.hrtime.bigint(); vm.runInNewContext(source,ctx); const elapsed=Number(process.hrtime.bigint()-start)/1e6;
+const baseline=process.argv.includes('--baseline');
+assert.equal(reads,baseline?250500:500); assert.equal(card.hidden,false); assert.equal(items.children.length,1);
+assert.equal(items.children[0].children[1].textContent,'Gênesis 3');
+console.log('Inicialização: '+reads+' leituras; '+elapsed.toFixed(1)+' ms (simulação, 500 registros)');
+if(baseline) process.exit(0);
+reads=0; document.hidden=true; interval(); assert.equal(reads,0);
+document.hidden=false; visibility(); assert.equal(reads,500);
+reads=0; hash(); assert.equal(reads,500); assert.equal(items.children.length,1);
+console.log('PASSOU: uma leitura por chave, retomada preservada, pausa em segundo plano e atualização ao retornar.');

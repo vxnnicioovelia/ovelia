@@ -1,0 +1,23 @@
+/* Onda 1: ajustes pontuais sobre os componentes existentes. */
+body,button,input,select,textarea,h1,h2,h3,h4{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#home .liturgico-resumo[hidden]{display:none!important}
+body.tema-claro #home .home-saudacao{background:#FFF1DC!important;box-shadow:none!important;color:#321A16!important}
+body.tema-claro #home .home-saudacao .home-texto *{color:#321A16!important}
+body.tema-escuro #home .home-saudacao{background:#4A0018!important;box-shadow:none!important}
+body.tema-escuro #home .home-saudacao .home-texto *{color:#FFF1DC!important}
+body.tema-claro #home .home-ovelha,body.tema-claro #home .home-pomba,body.tema-escuro #home .home-ovelha,body.tema-escuro #home .home-pomba{background:transparent!important;box-shadow:none!important;border:0!important}
+/* O movimento do corpo inteiro da ovelha fica desativado até existir animação articulada aprovada. */
+#home .home-ovelha{animation:none!important}
+body.pagina-oculta .home-ovelha,body.pagina-oculta .home-pomba{animation-play-state:paused}
+@media(min-width:900px){header nav[aria-label="Menu principal"]:not(.menu-aberto){display:none}}
+.onda1-dia{margin:0;color:var(--ink);font-weight:600}
+.onda1-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.onda1-grade a{display:flex;align-items:center;gap:10px;min-height:56px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none}
+.onda1-grade svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.onda1-secundario{display:flex;flex-wrap:wrap;gap:0 16px}
+.onda1-secundario a{display:inline-flex;align-items:center;gap:4px;min-height:48px;color:var(--ink);font-weight:700}
+.onda1-secundario span{font-size:.8rem;font-weight:400;color:var(--mut)}
+body.tema-claro #home .liturgico-resumo,body.tema-escuro #home .liturgico-resumo{background:#4A0018!important;color:#FFF1DC!important}
+body.tema-claro #home .liturgico-resumo *,body.tema-escuro #home .liturgico-resumo *{color:#FFF1DC!important}
+@media(max-width:600px){#home .home-saudacao{flex-direction:row;text-align:left;gap:12px}#home .home-mascotes{flex:0 0 95px;width:95px}#home .home-ovelha{width:95px}#home .home-pomba{width:36px}}
+@media(max-width:340px){#home .home-mascotes{flex-basis:76px;width:76px}#home .home-ovelha{width:76px}.onda1-grade a{padding:9px}}

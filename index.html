@@ -19,9 +19,6 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="estilo.css?v=20261025-auditoria1">
 <link rel="stylesheet" href="biblia.css?v=20261024-versiculos-bpm1">
@@ -35,6 +32,7 @@
 <link rel="stylesheet" href="./ovelia-interface.css?v=20261025-auditoria1">
 <link rel="stylesheet" href="./identidade-visual.css?v=20261129-1">
 <link rel="stylesheet" href="./experiencia-liturgica.css?v=ove-exec-002">
+<link rel="stylesheet" href="./ovelia-onda1.css?v=1">
 </head>
 <body>
 <div id="perfilInicio" class="perfil-overlay" role="dialog" aria-modal="true" aria-labelledby="perfilTitulo" aria-describedby="perfilIntro" hidden>
@@ -96,7 +94,7 @@
 </div>
 <div class="home-novo" id="homeNovo">
   <div class="home-saudacao">
-    <div class="home-mascotes"><img class="home-ovelha" src="ovelha-biblia.png" width="485" height="640" alt="Ovelinha, mascote da Ovelia, abraçando uma Bíblia"><img class="home-pomba" src="pomba.png" width="425" height="520" alt="" aria-hidden="true"></div>
+    <div class="home-mascotes"><picture><source srcset="assets/personagens/ovelhinha/com-biblia.webp" type="image/webp"><img class="home-ovelha" src="ovelha-biblia.png" width="485" height="640" decoding="async" alt="Ovelinha, mascote da Ovelia, abraçando uma Bíblia"></picture><picture><source srcset="assets/personagens/pombinha/completa.webp" type="image/webp"><img class="home-pomba" src="pomba.png" width="425" height="520" decoding="async" alt="" aria-hidden="true"></picture></div>
     <div class="home-texto"><h1 id="homeSaudacao">Olá!</h1><p id="homeMsg">Que bom ter você aqui! Reserve alguns minutos para se aproximar de Deus.</p><p class="home-data" id="homeData"></p></div>
   </div>
   <section class="card home-continuar" id="homeContinuarCard" aria-labelledby="homeContinuarTitulo" hidden>
@@ -104,20 +102,19 @@
     <div class="home-continuar-itens" id="homeContinuarItens"></div>
     <p class="home-continuar-aviso" id="homeContinuarAviso">Seu progresso fica salvo somente neste aparelho e navegador.</p>
   </section>
-  <section class="liturgico-resumo" aria-labelledby="tempoTitulo"><span>CAMINHO LITÚRGICO</span><h2 id="tempoTitulo">Tempo litúrgico</h2><p id="tempoAtual" role="status">Preparando o conteúdo…</p><a class="btn" href="#liturgia">Ver calendário</a></section>
-  <a class="home-atalho" href="#liturgia"><span class="home-atalho-icone" aria-hidden="true">✦</span><span><strong>Liturgia Diária</strong><small>Consultar as leituras e a celebração</small></span><span class="home-chevron" aria-hidden="true">›</span></a>
-  <a class="home-atalho" href="#santos"><span class="home-atalho-icone" aria-hidden="true">✧</span><span><strong>Santo do Dia</strong><small id="santoHoje">Consultando o acervo</small></span><span class="home-chevron" aria-hidden="true">›</span></a>
+  <section class="liturgico-resumo" id="resumoTempo" aria-labelledby="tempoTitulo" hidden><h2 id="tempoTitulo">Tempo litúrgico</h2><p id="tempoAtual" role="status"></p></section>
+  <p class="onda1-dia" id="homeLit"></p>
+  <nav class="onda1-grade" aria-label="Acessos principais">
+    <a href="#liturgia"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18"/></svg><strong>Liturgia</strong></a>
+    <a href="#biblia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4a2 2 0 0 1 2-2h14v17H6a2 2 0 0 0-2 2zM4 4v17M9 7h7"/></svg><strong>Bíblia</strong></a>
+    <a href="#terco"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M7 9a6 6 0 1 0 10 0M12 14v7m-2-2h4"/></svg><strong>Santo Terço</strong></a>
+    <a href="#oracoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg><strong>Orações</strong></a>
+  </nav>
+  <nav class="onda1-secundario" aria-label="Mais caminhos"><a href="#estudos">Estudos</a><a href="#santos">Santo do Dia <span id="santoHoje"></span></a><a href="#favoritos">Favoritos</a></nav>
   <section class="card palavra-dia" aria-labelledby="palavraDiaTitulo">
     <div class="pd-topo"><h2 id="palavraDiaTitulo">Palavra do dia</h2><span class="pd-data" id="palavraDiaData"></span></div>
     <div id="palavraDiaConteudo"><p class="pd-sub">Uma palavra de esperança para acompanhar seu dia</p></div>
   </section>
-  <div class="home-lit"><span class="home-lit-rotulo">Liturgia de hoje</span><p id="homeLit"></p><a class="btn g" href="#liturgia">Abrir a Liturgia</a></div>
-  <div class="home-acessos" aria-label="Acessos rápidos">
-    <a class="home-atalho" href="#biblia"><span class="home-atalho-icone" aria-hidden="true">▤</span><span><strong>Bíblia</strong><small>Continue sua leitura</small></span><span class="home-chevron" aria-hidden="true">›</span></a>
-    <a class="home-atalho" href="#estudos"><span class="home-atalho-icone" aria-hidden="true">✦</span><span><strong>Estudos</strong><small>Aprenda no seu ritmo</small></span><span class="home-chevron" aria-hidden="true">›</span></a>
-    <a class="home-atalho" href="#oracoes"><span class="home-atalho-icone" aria-hidden="true">♡</span><span><strong>Oração e terço</strong><small>Orações e Rosário guiado</small></span><span class="home-chevron" aria-hidden="true">›</span></a>
-    <a class="home-atalho" href="#favoritos"><span class="home-atalho-icone" aria-hidden="true">☆</span><span><strong>Meus favoritos</strong><small>O que quero guardar</small></span><span class="home-chevron" aria-hidden="true">›</span></a>
-  </div>
 </div>
 
 <div class="card ovelia-install-card">
@@ -500,7 +497,7 @@
 <p><b>Orações tradicionais:</b> textos de domínio da Igreja, em versões usadas no Brasil, em conferência final.</p>
 <p><b>Estudos, histórias infantis e orações marcadas como originais:</b> material próprio da Ovelia.</p>
 <p><b>Liturgia:</b> quando os dados estão disponíveis, mostramos data, celebração, cor litúrgica e referências das leituras; a presença de referências não significa que todo texto litúrgico esteja disponível. <b>Bíblia:</b> a Bíblia Portuguesa Mundial (BPM) é identificada pelo eBible.org como domínio público. A Ovelia informa a edição usada (pacote técnico de 19/08/2026) e deixa claro que a tradução está em revisão. Outras traduções só são habilitadas após verificar suas próprias condições de uso.</p>
-<p><b>Privacidade:</b> o site não tem cadastro, não coleta dados e não usa cookies próprios. Guarda no seu aparelho o perfil escolhido, as preferências de tamanho de letra, contraste, voz e velocidade, além das etapas de estudo marcadas como concluídas. A leitura em voz alta usa a voz instalada no seu aparelho e não envia texto para nenhum servidor da Ovelia. As fontes de letra vêm do Google Fonts; se não carregarem, o site usa fontes do seu aparelho.</p>
+<p><b>Privacidade:</b> o site não tem cadastro, não coleta dados e não usa cookies próprios. Guarda no seu aparelho o perfil escolhido, as preferências de tamanho de letra, contraste, voz e velocidade, além das etapas de estudo marcadas como concluídas. A leitura em voz alta usa a voz instalada no seu aparelho e não envia texto para nenhum servidor da Ovelia. A interface utiliza fontes disponíveis no aparelho.</p>
 <p><b>Próximas etapas:</b> notificações diárias e notícias católicas selecionadas. As referências litúrgicas dependem dos dados disponíveis no servidor; textos integrais só serão exibidos com autorização confirmada. A Ovelia não envia notificações.</p><p><b>Contato:</b> ainda não há canal de contato público.</p></div>
 </section>
 </main>
@@ -509,13 +506,13 @@
 <script src="liturgia.js?v=20261020-liturgia11"></script>
 <script src="nucleo-liturgico.js?v=ove-exec-004"></script>
 <script src="app.js?v=ove-exec-007"></script>
-<script src="navegacao-inferior.js?v=ove-exec-002" defer></script>
+<script src="navegacao-inferior.js?v=ove-onda1" defer></script>
 <script src="biblia.js?v=20261024-versiculos-bpm1"></script>
 <script src="biblia-leitor.js?v=20261025-kindle-selector-fix1"></script>
 <script src="favoritos.js?v=20261023-parte10"></script>
 <script src="calendario-liturgico.js?v=ove-exec-002"></script>
-<script src="inicio.js?v=20261024-versiculos-bpm1"></script>
-<script src="experiencia-liturgica.js?v=ove-exec-004" defer></script>
+<script src="inicio.js?v=ove-onda1"></script>
+<script src="experiencia-liturgica.js?v=ove-onda1" defer></script>
 <script src="regras.js?v=20261019-estudos4"></script>
 <script src="trilha.js?v=20261023-modulos1"></script>
 <script src="progresso.js?v=20261023-modulos1"></script>

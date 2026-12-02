@@ -43,8 +43,8 @@
           resultado.versiculos.forEach(function(vv){trecho.appendChild(document.createTextNode(vv.numero+' '));trecho.appendChild(document.createTextNode(vv.texto+' '));});
           box.insertBefore(trecho,box.querySelector('.pd-reflexao'));
           box.insertBefore(el('p','pd-credito','Bíblia Portuguesa Mundial (BPM) · domínio público declarado pelo eBible.org; tradução em revisão.'),box.querySelector('.pd-reflexao'));
-        }).catch(function(){if(box.isConnected&&box.getAttribute('data-data')===dataDaPassagem)aviso.textContent='Não foi possível carregar a passagem agora. Confira a conexão ou abra a referência no leitor bíblico.';});
-      }else aviso.textContent='O leitor bíblico ainda está iniciando. Abra a Bíblia para consultar esta referência.';
+        }).catch(function(){if(box.isConnected&&box.getAttribute('data-data')===dataDaPassagem)aviso.textContent='Leia esta passagem na Bíblia.';});
+      }else aviso.textContent='Leia esta passagem na Bíblia.';
     }
     var r=el('div','pd-reflexao');r.appendChild(el('span','tag pd','Reflexão da Ovelia · conteúdo original'));r.appendChild(el('p',null,v.reflexao));box.appendChild(r);
     var bib=window.OVELIA_BIBLIA,available=bib&&typeof bib.traducoes==='function'?bib.traducoes().find(function(t){return t.estado==='disponivel'}):null;
@@ -70,9 +70,10 @@
     if(document.body.classList.contains('perfil-kids')){card.hidden=true;return;}
     var bib=window.OVELIA_BIBLIA;
     if(bib&&Array.isArray(bib.books)){
-      var ids=Object.keys(localStorageSafe()).filter(function(k){return /^ovelia-biblia-posicao-v1-/.test(k)}).sort();
+      var dadosLocais=localStorageSafe();
+      var ids=Object.keys(dadosLocais).filter(function(k){return /^ovelia-biblia-posicao-v1-/.test(k)}).sort();
       var pos=null,tid=null;
-      for(var i=ids.length-1;i>=0;i--){try{var v=JSON.parse(localStorageSafe()[ids[i]]);if(v&&typeof v.code==='string'&&Number(v.chapter)>0){pos=v;tid=ids[i].slice('ovelia-biblia-posicao-v1-'.length);break}}catch(e){}}
+      for(var i=ids.length-1;i>=0;i--){try{var v=JSON.parse(dadosLocais[ids[i]]);if(v&&typeof v.code==='string'&&Number(v.chapter)>0){pos=v;tid=ids[i].slice('ovelia-biblia-posicao-v1-'.length);break}}catch(e){}}
       if(pos){var b=bib.books.find(function(x){return x.code===pos.code});if(b&&+pos.chapter<=b.chapters)entries.push({kind:'biblia',title:'Continuar a Bíblia',detail:b.name+' '+pos.chapter,action:function(){location.hash='#biblia';setTimeout(function(){if(window.OVELIA_BIBLIA)window.OVELIA_BIBLIA.abrir(pos.code,+pos.chapter,tid)},80)}})}
     }
     var E=window.OveliaEstudos, P=E&&E.progresso;
@@ -107,7 +108,7 @@
 
   render();
   /* Atualiza a saudação e a data sem precisar recarregar a página. */
-  setInterval(function(){render()},60000);
+  setInterval(function(){if(!document.hidden)render()},60000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)render()});
   window.OveliaInicio={render:render,periodo:periodo,indiceDoDia:indiceDoDia,renderContinuar:renderContinuar};
   window.addEventListener('storage',renderContinuar);

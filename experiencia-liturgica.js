@@ -15,6 +15,7 @@
     api.obterHoje().then(function(r){
       var d=r.valor;
       tempo.textContent=d&&d.tempoLiturgico?[d.tempoLiturgico,d.semanaLiturgica?d.semanaLiturgica+'ª semana':null,d.corLiturgica?'Cor: '+d.corLiturgica:null,r.estado==='offline'?'Cópia salva offline':r.estado==='desatualizado'?'Cópia salva; atualização não verificada':null].filter(Boolean).join(' · '):msg(r);
+      var faixa=document.getElementById('resumoTempo');if(faixa)faixa.hidden=!(d&&d.tempoLiturgico);
     });
     var p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});
     api.obterSantos(o.year+'-'+o.month+'-'+o.day).then(function(r){hoje.textContent=r.valor.length?r.valor.map(function(s){return s.nome}).join(', '):'Ainda não disponível';});
@@ -38,7 +39,7 @@
   window.addEventListener('ovelia:liturgia-data',function(e){contexto(e.detail)});
   contexto(document.getElementById('litDataEscolhida').value);
   window.addEventListener('online',function(){atualiza();pesquisar()});
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)atualiza()});
+  document.addEventListener('visibilitychange',function(){document.body.classList.toggle('pagina-oculta',document.hidden);if(!document.hidden)atualiza()});
   var painel=document.getElementById('painelTexto'),mov=document.createElement('button');
   mov.type='button';mov.className='btn g';mov.id='movimentoBtn';
   var parado=false;try{parado=localStorage.getItem('ovelia-movimento-reduzido')==='1'}catch(e){}

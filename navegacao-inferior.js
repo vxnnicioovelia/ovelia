@@ -33,9 +33,9 @@
     var p=profile();
     if(p==='kids')return [item('home','Início','home'),item('infantil','Histórias','infantil'),item('criatividade','Criar','criatividade'),item('oracoes','Orações','oracoes'),item('mais','Mais','mais')];
     if(p==='senior')return [item('home','Início','home'),item('liturgia','Liturgia','liturgia'),item('biblia','Bíblia','biblia'),item('oracoes','Orações','oracoes'),item('mais','Mais','mais')];
-    return [item('home','Início','home'),item('biblia','Bíblia','biblia'),item('terco','Terço','terco'),item('mais','Menu','mais')];
+    return [item('home','Início','home'),item('biblia','Bíblia','biblia'),item('liturgia','Liturgia','liturgia'),item('oracoes','Oração','oracoes'),item('mais','Mais','mais')];
   }
-  function currentId(){var id=(location.hash||'#home').slice(1)||'home';if(profile()==='kids'&&['liturgia','santos','terco','estudos','biblia','sobre'].indexOf(id)>=0)return 'home';if(profile()==='senior'&&id==='terco')id='oracoes';if(!document.querySelector('section.pg[id="'+id.replace(/"/g,'')+'"]'))return 'home';return id}
+  function currentId(){var id=(location.hash||'#home').slice(1)||'home';if(profile()==='kids'&&['liturgia','santos','terco','estudos','biblia','sobre'].indexOf(id)>=0)return 'home';if(id==='terco'||id==='rosario')id='oracoes';if(!document.querySelector('section.pg[id="'+id.replace(/"/g,'')+'"]'))return 'home';return id}
   function render(){
     var id=currentId(),items=destinations();
     inner.style.gridTemplateColumns='repeat('+items.length+', minmax(0, 1fr))';nav.setAttribute('data-perfil',profile());
