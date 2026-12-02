@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="./identidade-visual.css?v=20261129-1">
 <link rel="stylesheet" href="./experiencia-liturgica.css?v=ove-exec-002">
 <link rel="stylesheet" href="./ovelia-onda1.css?v=9">
+<link rel="stylesheet" href="./ovelia-update002.css?v=1">
 </head>
 <body>
 <script>(function(){try{var p=localStorage.getItem('ovelia-perfil'),m={easy:'senior','60+':'senior','60':'senior',idoso:'senior',normal:'adult',adulto:'adult',infantil:'kids',crianca:'kids','criança':'kids'};p=m[p]||p;if(['adult','kids','senior'].indexOf(p)>=0)document.body.classList.add('perfil-'+p);var n=Number(localStorage.getItem('ovelia-letra'))||0;if(p==='senior')n=Math.max(1,n);if(n===1||n===2)document.body.classList.add('t'+n);if(localStorage.getItem('ovelia-contraste')==='1')document.body.classList.add('contraste');var t=localStorage.getItem('ovelia-tema');if(t!=='dark'&&t!=='light')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.body.classList.add(t==='dark'?'tema-escuro':'tema-claro')}catch(e){}})();</script>
@@ -160,6 +161,7 @@
 </section>
 <section class="pg" id="biblia">
 <h2>Bíblia</h2>
+<button class="btn g" id="bibliaVoltarLiturgia" type="button" hidden>← Voltar à Liturgia</button>
 <div class="biblia-licenca-nota" role="note">
   <strong>Bíblia Portuguesa Mundial (BPM) · domínio público</strong>
   <span>Fonte: eBible.org · edição técnica usada nesta leitura: 19/08/2026 · tradução em revisão.
@@ -226,6 +228,7 @@
       <button class="btn g" type="button" id="bibliaProximo" disabled>Próximo →</button>
     </div>
   </div>
+  <button class="btn" id="bibliaAbrirLeitor" type="button">Abrir leitor</button>
   <div id="bibliaStatus" class="biblia-status" role="status" aria-live="polite">Carregando o capítulo bíblico…</div>
   <div id="bibliaTexto" class="biblia-texto"></div>
   <div class="biblia-controles-linha biblia-nav-baixo" id="bibliaNavBaixo" hidden>
@@ -507,11 +510,12 @@
 <script src="inicio-dados.js?v=20261018-inicio1"></script>
 <script src="liturgia.js?v=20261020-liturgia11"></script>
 <script src="rotas-onda1.js?v=3"></script>
+<script src="referencias-liturgicas.js?v=update002-1"></script>
 <script src="nucleo-liturgico.js?v=ove-exec-004"></script>
-<script src="app.js?v=ove-onda1-final"></script>
+<script src="app.js?v=update002-1"></script>
 <script src="navegacao-inferior.js?v=ove-rotas2" defer></script>
-<script src="biblia.js?v=20261024-versiculos-bpm1"></script>
-<script src="biblia-leitor.js?v=20261025-kindle-selector-fix1"></script>
+<script src="biblia.js?v=update002-1"></script>
+<script src="biblia-leitor.js?v=update002-1"></script>
 <script src="favoritos.js?v=20261023-parte10"></script>
 <script src="calendario-liturgico.js?v=ove-exec-002"></script>
 <script src="experiencia-liturgica.js?v=ove-onda1" defer></script>

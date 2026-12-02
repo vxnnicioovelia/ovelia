@@ -464,7 +464,7 @@
       if(isKids()){setStatus('A Bíblia adulta não está disponível no perfil Pequenas Ovelias.');return;}
       if(translationId){var t=translations.find(function(x){return x.id===translationId&&isAvailable(x);});if(!t)return;translation=t;translationSelect.value=t.id;}
       var b=books.find(function(x){return x.code===code;});if(!b){setStatus('Livro inexistente no catálogo: '+code+'.');return;}
-      selected=b;fillChapters(b);pendingVerse=verse||null;loadChapter(cap||1);atualizarVoltaEstudo();
+      selected=b;fillChapters(b);pendingVerse=verse||null;loadChapter(cap||1);atualizarVoltaEstudo();window.dispatchEvent(new CustomEvent('ovelia:biblia-abrir'));
     },
     traducaoSelecionada:function(){return isAvailable(translation)?translation.id:null;},
     textoReferencia:textoReferencia,

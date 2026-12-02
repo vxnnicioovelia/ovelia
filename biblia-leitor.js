@@ -395,11 +395,9 @@
       if (event.key === 'ArrowLeft' && event.altKey) navigate(-1);
       if (event.key === 'ArrowRight' && event.altKey) navigate(1);
     });
-    document.addEventListener('click', function (event) {
-      var bibleTab = event.target.closest('[href="#biblia"],[data-section="biblia"],[data-target="#biblia"]');
-      if (!bibleTab) return;
-      window.setTimeout(enterReader, 80);
-    });
+    var openReader=$('bibliaAbrirLeitor');
+    if(openReader)openReader.addEventListener('click',enterReader);
+    window.addEventListener('ovelia:biblia-abrir',enterReader);
     document.addEventListener('click', function (event) {
       if (root.hidden) return;
       if (event.target.closest('.bl-reading-content')) {
@@ -407,13 +405,9 @@
       }
     });
     window.addEventListener('hashchange', function () {
-      if (location.hash === '#biblia') window.setTimeout(enterReader, 60);
-      else if (!root.hidden) exitReader();
+      if (location.hash !== '#biblia' && !root.hidden) exitReader();
     });
     observeLegacyContent();
-    window.setTimeout(function () {
-      if (location.hash === '#biblia') enterReader();
-    }, 200);
   }
   restoreSettings();
   bind();
