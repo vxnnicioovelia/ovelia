@@ -1,6 +1,6 @@
 /* Interface e dados litúrgicos locais consultados; APIs externas não são armazenadas. */
 'use strict';
-var CACHE='ovelia-shell-v64-update002', CACHE_LEGADO='ovelia-liturgia-legado-v1'
+var CACHE='ovelia-shell-v65-update002', CACHE_LEGADO='ovelia-liturgia-legado-v1'
 var SHELL=[
   './','./index.html',
   './estilo.css?v=20261025-auditoria1','./favoritos.css?v=20261023-parte10','./biblia.css?v=20261024-versiculos-bpm1','./biblia-leitor.css?v=20261024-leitor-tema-global4',
@@ -11,7 +11,7 @@ var SHELL=[
   './calendario-liturgico.js?v=ove-exec-002','./inicio.js?v=ove-cls1',
   './regras.js?v=20261019-estudos4','./trilha.js?v=20261023-modulos1',
   './progresso.js?v=20261023-modulos1','./licoes-001-010.js?v=20261023-modulos1',
-  './interface.js?v=20261024-versiculos-bpm1','./licoes-011-020.js?v=20261023-modulos1','./ovelia-pwa.js?v=20261019-2','./ovelia-kids.js?v=20261022-usabilidade2',
+  './interface.js?v=20261024-versiculos-bpm1','./licoes-011-020.js?v=20261023-modulos1','./ovelia-pwa.js?v=20261019-2','./ovelia-kids.js?v=20261022-usabilidade2','./conta-config.js?v=update002-1','./conta-interface.js?v=update002-1','./conta-firebase.mjs','./local-first.js',
   './icone-128.png','./favicon-64.png','./apple-touch-icon.png','./ovelha.png','./ovelha-biblia.png','./pomba.png','./assets/personagens/ovelhinha/com-biblia.webp','./assets/personagens/pombinha/completa.webp',
   './pwa-192.png','./pwa-512.png','./manifest.webmanifest?v=20261129-identidade1'
 ]
@@ -60,7 +60,7 @@ self.addEventListener('fetch',function(event){
     }).catch(function(){return caches.open(CACHE).then(function(cache){return cache.match(req).then(function(hit){return hit||cache.match('./index.html').then(function(index){return index||cache.match('./');});});});}));
     return;
   }
-  if(/\.(?:css|js|png|webp|webmanifest|svg|woff2?)$/i.test(url.pathname)){
+  if(/\.(?:css|m?js|png|webp|webmanifest|svg|woff2?)$/i.test(url.pathname)){
     event.respondWith(fetch(req).then(function(response){
       if(response&&response.ok){var copy=response.clone();caches.open(CACHE).then(function(cache){cache.put(req,copy);});}
       return response;

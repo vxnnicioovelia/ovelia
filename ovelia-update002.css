@@ -23,3 +23,6 @@ body.tema-escuro #home .home-saudacao{background:#4A0018!important}
 /* O texto já carregado pelo leitor legado é apresentado no leitor imersivo. */
 #biblia:not(.on) #bibliaAbrirLeitor{display:none}
 body:not(.biblia-leitor-ativo) #bibliaTexto,body:not(.biblia-leitor-ativo) #bibliaNavBaixo{display:none}
+.conta-ovelia label{display:block;margin-top:12px;font-weight:700}
+.conta-ovelia input{width:100%;max-width:34rem;min-height:44px}
+.conta-ovelia .row{margin-top:12px}

@@ -493,6 +493,23 @@
 <!-- SOBRE -->
 <section class="pg" id="sobre">
 <h2>Sobre o Ovelia</h2>
+<details class="card conta-ovelia" id="contaOvelia">
+  <summary>Conta Ovelia <span class="muted-note">· opcional</span></summary>
+  <div data-conta-painel>
+    <p>Sua caminhada começa aqui. Reze, aprenda e cresça na fé. Leve sua caminhada com você, onde estiver.</p>
+    <p data-conta-status role="status" aria-live="polite">Você pode continuar como visitante.</p>
+    <div data-conta-form>
+      <label for="contaNome">Nome (para criar conta)</label><input id="contaNome" name="nome" autocomplete="name" maxlength="80" required>
+      <label for="contaEmail">E-mail</label><input id="contaEmail" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <label for="contaSenha">Senha</label><input id="contaSenha" name="senha" type="password" autocomplete="current-password" minlength="8" maxlength="128" required>
+      <label for="contaConfirmacao">Confirmar senha (para criar conta)</label><input id="contaConfirmacao" name="confirmacao" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+      <div class="row"><button class="btn g" type="button" data-conta-acao="mostrar">Mostrar ou ocultar senhas</button><button class="btn" type="button" data-conta-acao="entrar">Entrar</button><button class="btn g" type="button" data-conta-acao="cadastrar">Criar conta</button></div>
+      <div class="row"><button class="btn g" type="button" data-conta-acao="google">Entrar com Google</button><button class="btn g" type="button" data-conta-acao="recuperar">Recuperar senha</button><button class="btn g" type="button" data-conta-acao="visitante">Continuar como visitante</button></div>
+    </div>
+    <div data-conta-sessao hidden><p><strong data-conta-nome></strong></p><button class="btn g" type="button" data-conta-acao="reenviar">Reenviar confirmação</button> <button class="btn g" type="button" data-conta-acao="sair">Sair</button></div>
+    <p class="muted-note">Contato: <a href="mailto:oveliaoficial@gmail.com">oveliaoficial@gmail.com</a>. Conta e sincronização dependem de configuração e homologação.</p>
+  </div>
+</details>
 <div class="card side"><img src="ovelha-biblia.png" width="485" height="640" alt="Ovelinha com uma Bíblia"><div>
 <p>O Ovelia é uma plataforma de fé, aprendizado e crescimento pessoal, com identidade cristã e fundamento católico, feita para aproximar as pessoas de Deus com conteúdos acessíveis, didáticos e acolhedores. Começamos por este site e, aos poucos, queremos chegar a um aplicativo.</p>
 <p>A ovelhinha é a companheira de caminhada. A pomba lembra a paz e a esperança.</p>
@@ -527,5 +544,7 @@
 
 <script src="./ovelia-kids.js?v=20261022-usabilidade2"></script>
 <script src="./ovelia-pwa.js?v=20261019-2"></script>
+<script src="conta-config.js?v=update002-1"></script>
+<script src="conta-interface.js?v=update002-1" defer></script>
 </body>
 </html>
