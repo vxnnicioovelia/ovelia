@@ -121,7 +121,7 @@
   function findBook(name) { var n=normalize(name); return books.find(function(b){return normalize(b.name)===n;}) || null; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   function isKids() { return document.body.classList.contains('perfil-kids'); }
-  function isAvailable(t) { return !!t && (t.estado === 'disponivel' || (t.id === 'bpm' && t.fonteRemota === true && t.estadoLeitura === 'disponivel_online')); }
+  function isAvailable(t) { return !!t && ((t.id==='bpm' && t.fonteRemota===true && t.estadoLeitura==='disponivel_online') || (t.id!=='bpm' && /^[a-z0-9-]+$/.test(t.id||'') && t.estado==='disponivel' && t.publicacaoAutorizada===true && !!(t.licenca && t.licenca.tipo && t.licenca.comprovacao))); }
   function chapterCount(book, t) {
     t=t||translation; if(!t)return book.chapters;
     var item=Array.isArray(t.livrosEsperados)?t.livrosEsperados.find(function(x){return x.code===book.code;}):null;
@@ -176,8 +176,9 @@
   atualizarVoltaEstudo();
   function renderTranslationOptions() {
     var current = translation ? translation.id : '';
+    if(!current){try{current=localStorage.getItem('ovelia-biblia-traducao-v1')||''}catch(e){}}
     translationSelect.innerHTML='';
-    translations.forEach(function(t){
+    translations.filter(isAvailable).forEach(function(t){
       var opt=document.createElement('option'); opt.value=t.id;
       opt.textContent=t.nome + (t.id==='bpm' && isAvailable(t) ? ' — online (rascunho em revisão)' : (isAvailable(t) ? '' : ' — Em preparação'));
       opt.disabled=!isAvailable(t); translationSelect.appendChild(opt);
@@ -398,7 +399,8 @@
   function initCatalog() {
     return fetch(CATALOG_URL).then(function(r){if(!r.ok)throw new Error('Catálogo ausente');return r.json();}).then(function(data){
       if(!data||!Array.isArray(data.traducoes))throw new Error('Catálogo inválido');
-      translations=defaultTranslations.map(function(def){var t=data.traducoes.find(function(x){return x.id===def.id;});return t?Object.assign({},def,t):def;});
+      translations=data.traducoes.filter(function(t){return t&&typeof t.id==='string'}).map(function(t){var def=defaultTranslations.find(function(d){return d.id===t.id});return Object.assign({},def||{},t)});
+      defaultTranslations.forEach(function(def){if(!translations.some(function(t){return t.id===def.id}))translations.push(def)});
       catalogReady=true;
     }).catch(function(){translations=defaultTranslations.slice();catalogReady=false;}).then(function(){
       renderTranslationOptions();metadataCredits(translation);
@@ -410,7 +412,7 @@
   translationSelect.addEventListener('change',function(){
     var chosen=translations.find(function(t){return t.id===translationSelect.value;});
     if(!isAvailable(chosen)){translationSelect.value=translation?translation.id:'';setStatus((chosen?chosen.nome:'Esta tradução')+' ainda não tem texto integrado e validado. Escolha uma tradução disponível para ler versículos.');return;}
-    translation=chosen;bookCache=Object.create(null);indexCache=Object.create(null);
+    translation=chosen;try{localStorage.setItem('ovelia-biblia-traducao-v1',chosen.id)}catch(e){}bookCache=Object.create(null);indexCache=Object.create(null);
     var pos=readPosition(translation), b=pos&&books.find(function(x){return x.code===pos.code;});
     selected=b||selected||books[0];chapter=pos&&b?Math.max(1,Math.min(chapterCount(b),+pos.chapter||1)):1;fillChapters(selected);loadChapter(chapter);
   });
@@ -452,10 +454,12 @@
     var sourceTranslation=(translation&&isAvailable(translation))?translation:defaultTranslations[0];
     return loadChapterData(book,capNum,sourceTranslation).then(function(data){var cap=data.chapter || (data.chapters && data.chapters[capNum-1]);if(!cap)throw new Error('Capítulo inexistente');var verses=cap.v.filter(function(v){var n=parseInt(v.n,10);return n>=from&&n<=to;});if(!verses.length)throw new Error('Versículos inexistentes');return {livro:book,capitulo:capNum,referencia:original,versiculos:verses.map(function(v){return {numero:v.n,texto:v.t};})};});
   }
+  var ultimoPerfilKids=isKids();
   var profileObserver=new MutationObserver(function(records){
     if(!records.some(function(r){return r.attributeName==='class';}))return;
-    if(isKids()){requestId++;clearText();setStatus('A Bíblia adulta não está disponível no perfil Pequenas Ovelias.');translationSelect.disabled=true;updateControls();}
-    else if(catalogReady&&translation){renderTranslationOptions();if(selected)loadChapter(chapter,{noScroll:true});}
+    var atualKids=isKids(); if(atualKids===ultimoPerfilKids)return; ultimoPerfilKids=atualKids;
+    if(atualKids){requestId++;clearText();setStatus('A Bíblia adulta não está disponível no perfil Pequenas Ovelias.');translationSelect.disabled=true;updateControls();}
+    else if(translation){renderTranslationOptions();if(selected)loadChapter(chapter,{noScroll:true});}
   });
   profileObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
   initCatalog().then(function(){window.dispatchEvent(new CustomEvent('ovelia:biblia-pronta'))});
@@ -469,6 +473,6 @@
     traducaoSelecionada:function(){return isAvailable(translation)?translation.id:null;},
     textoReferencia:textoReferencia,
     books:books.map(function(b){return {name:b.name,code:b.code,chapters:b.chapters,testament:b.testament};}),
-    traducoes:function(){return translations.map(function(t){var disponivel=isAvailable(t);return {id:t.id,nome:t.nome,estado:disponivel?'disponivel':t.estado,disponibilidade:disponivel?(t.fonteRemota?'online':'local'):'em_preparacao'};});}
+    traducoes:function(){return translations.map(function(t){var disponivel=isAvailable(t);return {id:t.id,nome:t.nome,estado:disponivel?'disponivel':'em_preparacao',disponibilidade:disponivel?(t.fonteRemota?'online':'local'):'em_preparacao'};});}
   };
 })();

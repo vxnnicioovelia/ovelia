@@ -10,12 +10,16 @@
   var selectorList = $('blResultadosBusca'), chapterList = $('blListaCapitulos');
   var current = { code: 'GEN', chapter: 1, verse: null };
   var lastRenderedSignature = '';
-  var touch = null, immersive = false, menuScroll = 0;
+  var touch = null, immersive = false, menuScroll = 0, pendingTextObserver = null, pendingTextTimer = null;
   var books = [];
   var STORAGE_KEY = 'ovelia-biblia-leitor-ui-v1';
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function getAPI() { return window.OVELIA_BIBLIA || null; }
+  function translationName() {
+    var api=getAPI(), id=api&&api.traducaoSelecionada(), all=api&&api.traducoes&&api.traducoes();
+    var t=all&&all.find(function(x){return x.id===id}); return t?t.nome:'Bíblia';
+  }
   function apiBooks() {
     var api = getAPI();
     if (api && Array.isArray(api.books) && api.books.length) return api.books;
@@ -129,7 +133,7 @@
     current.code = book.code; current.chapter = +pending.chapter; current.verse = pending.verse ? +pending.verse : null;
     api.abrir(book.code, current.chapter, pending.translation || 'bpm', current.verse);
     title.textContent = book.name + ' ' + current.chapter;
-    locationLabel.textContent = 'Bíblia Portuguesa Mundial · ' + book.testament;
+    locationLabel.textContent = translationName() + ' · ' + book.testament;
     footerLabel.textContent = 'Capítulo ' + current.chapter;
     content.classList.add('bl-loading');
     content.innerHTML = '<p class="bl-reader-empty">Carregando a passagem solicitada…</p>';
@@ -146,6 +150,7 @@
     setThemeFromApp();
     syncBlueLightFromGlobal();
     syncFromLegacy();
+    showLegacyStatus();
     renderBookList();
     applyPendingReference();
     if (current.verse) {
@@ -180,7 +185,7 @@
       lastRenderedSignature = signature; highlightPendingVerse();
     }
     title.textContent = info.book.name + ' ' + info.chapter;
-    locationLabel.textContent = 'Bíblia Portuguesa Mundial · ' + info.book.testament;
+    locationLabel.textContent = translationName() + ' · ' + info.book.testament;
     footerLabel.textContent = 'Capítulo ' + info.chapter;
     var chapterSelect = $('bibliaCapitulo');
     var atEnd = chapterSelect && info.chapter >= Number(chapterSelect.options.length || 1);
@@ -213,7 +218,7 @@
     current.code = target.code; current.chapter = chapter; current.verse = null;
     api.abrir(target.code, chapter);
     title.textContent = target.name + ' ' + chapter;
-    locationLabel.textContent = 'Bíblia Portuguesa Mundial · ' + target.testament;
+    locationLabel.textContent = translationName() + ' · ' + target.testament;
     footerLabel.textContent = 'Capítulo ' + chapter;
     content.classList.add('bl-loading'); content.innerHTML = '<p class="bl-reader-empty">Carregando capítulo…</p>';
     lastRenderedSignature = target.code + ':' + chapter;
@@ -222,28 +227,38 @@
     waitForLegacyText(target.code, chapter);
     renderChapterButtons(target);
   }
+  function showLegacyStatus() {
+    var state = $('bibliaStatus'), legacy = $('bibliaTexto');
+    if (root.hidden || !state || state.hidden || (legacy && legacy.textContent.trim())) return;
+    content.classList.remove('bl-loading');
+    content.textContent = '';
+    var message = document.createElement('p'); message.className = 'bl-reader-empty';
+    var first = state.querySelector('p'); message.textContent = first ? first.textContent : 'Não foi possível carregar este capítulo.';
+    content.appendChild(message);
+    if (state.querySelector('button')) {
+      var retry = document.createElement('button'); retry.type = 'button'; retry.className = 'btn g'; retry.textContent = 'Tentar novamente';
+      retry.addEventListener('click', function () { var original = state.querySelector('button'); if (original) original.click(); });
+      content.appendChild(retry);
+    }
+  }
   function waitForLegacyText(code, chapter) {
-    var legacy = $('bibliaTexto'), tries = 0;
-    var observer = new MutationObserver(function () { copyWhenReady(); });
+    var legacy = $('bibliaTexto');
+    if (pendingTextObserver) pendingTextObserver.disconnect();
+    if (pendingTextTimer) clearTimeout(pendingTextTimer);
     function copyWhenReady() {
       var info = titleFromLegacy();
       if (info.book && info.book.code === code && info.chapter === chapter && legacy && legacy.innerHTML.trim()) {
-        observer.disconnect();
+        if (pendingTextObserver) pendingTextObserver.disconnect(); pendingTextObserver = null;
+        if (pendingTextTimer) clearTimeout(pendingTextTimer); pendingTextTimer = null;
         content.classList.remove('bl-loading'); content.innerHTML = legacy.innerHTML;
-        content.classList.remove('bl-page-enter'); void content.offsetWidth; content.classList.add('bl-page-enter');
-        lastRenderedSignature = code + ':' + chapter;
-        syncFromLegacy();
-        if (current.verse) {
-          var verse = content.querySelector('[data-versiculo="' + String(current.verse).replace(/\D/g, '') + '"]');
-          if (verse) verse.classList.add('biblia-versiculo-destacado');
-        }
+        lastRenderedSignature = code + ':' + chapter; syncFromLegacy();
+        if (current.verse) { var verse = content.querySelector('[data-versiculo="' + String(current.verse).replace(/\D/g, '') + '"]'); if (verse) verse.classList.add('biblia-versiculo-destacado'); }
         renderBookList(); renderChapterButtons(info.book);
-        return;
       }
-      if (++tries > 60) { observer.disconnect(); content.classList.remove('bl-loading'); content.innerHTML = '<p class="bl-reader-empty">Não foi possível carregar este capítulo. Verifique a conexão e tente novamente.</p>'; }
     }
-    if (legacy) observer.observe(legacy, { childList: true, subtree: true, characterData: true });
-    window.setTimeout(copyWhenReady, 250);
+    pendingTextObserver = new MutationObserver(copyWhenReady);
+    if (legacy) pendingTextObserver.observe(legacy, { childList: true, subtree: true, characterData: true });
+    pendingTextTimer = window.setTimeout(function () { copyWhenReady(); showLegacyStatus(); }, 250);
   }
   function renderBookList(filter) {
     books = apiBooks();
@@ -291,7 +306,7 @@
           content.classList.add('bl-loading'); content.innerHTML = '<p class="bl-reader-empty">Carregando capítulo…</p>';
           lastRenderedSignature = book.code + ':' + chapter;
           title.textContent = book.name + ' ' + chapter;
-          locationLabel.textContent = 'Bíblia Portuguesa Mundial · ' + book.testament;
+          locationLabel.textContent = translationName() + ' · ' + book.testament;
           footerLabel.textContent = 'Capítulo ' + chapter;
           view.scrollTop = 0;
         });
@@ -335,7 +350,7 @@
     current.code = info.book.code;
     current.chapter = info.chapter;
     title.textContent = info.book.name + ' ' + info.chapter;
-    locationLabel.textContent = 'Bíblia Portuguesa Mundial · ' + info.book.testament;
+    locationLabel.textContent = translationName() + ' · ' + info.book.testament;
     footerLabel.textContent = 'Capítulo ' + info.chapter;
     renderBookList();
     renderChapterButtons(info.book);
@@ -408,6 +423,8 @@
       if (location.hash !== '#biblia' && !root.hidden) exitReader();
     });
     observeLegacyContent();
+    var statusNode = $('bibliaStatus');
+    if (statusNode) new MutationObserver(showLegacyStatus).observe(statusNode, {childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden']});
   }
   restoreSettings();
   bind();
