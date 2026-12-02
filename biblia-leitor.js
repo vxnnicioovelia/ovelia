@@ -397,7 +397,7 @@
     });
     var openReader=$('bibliaAbrirLeitor');
     if(openReader)openReader.addEventListener('click',enterReader);
-    window.addEventListener('ovelia:biblia-abrir',enterReader);
+    window.addEventListener('ovelia:biblia-abrir',function(){if(root.hidden)enterReader()});
     document.addEventListener('click', function (event) {
       if (root.hidden) return;
       if (event.target.closest('.bl-reading-content')) {
