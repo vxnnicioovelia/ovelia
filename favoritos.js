@@ -56,15 +56,23 @@ function currentSection(){
  });
 }
 function verseButtons(){
- var root=$('bibliaTexto');if(!root||kidOnly())return;
- root.querySelectorAll('.biblia-v[data-versiculo]').forEach(function(span){
-  if(span.querySelector('.biblia-favoritar'))return;
-  var book=$('bibliaTituloLivro'),chapter=$('bibliaCapitulo'),translation=$('bibliaTraducao');
-  var verse=span.getAttribute('data-versiculo'),ref=(book?book.textContent.trim():'Bíblia')+' '+(chapter?chapter.value:'')+':'+verse;
-  var b=document.createElement('button');b.type='button';b.className='biblia-favoritar';b.textContent='☆';b.title='Guardar este versículo';b.setAttribute('aria-label','Guardar '+ref);
-  b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var ok=add({tipo:'biblia',titulo:ref,referencia:ref,traducao:translation&&translation.value||'',texto:span.textContent.trim(),href:'#biblia'});b.textContent=ok?'★':'✓';b.title=ok?'Guardado nos favoritos':'Já guardado';render()});
-  span.appendChild(b);
+ if(kidOnly())return;
+ ['bibliaTexto','blConteudo'].forEach(function(id){var root=$(id);if(!root)return;
+  root.querySelectorAll('.biblia-v[data-versiculo]').forEach(function(span){
+   if(span.querySelector('.biblia-favoritar'))return;
+   var n=span.getAttribute('data-versiculo'),button=document.createElement('button');button.type='button';button.className='biblia-favoritar';button.textContent='☆';button.title='Guardar este versículo';button.setAttribute('aria-label','Guardar versículo '+n);span.appendChild(button);
+  });
  });
+}
+function favoriteVerse(event){
+ var b=event.target.closest('.biblia-favoritar');if(!b)return;var span=b.closest('.biblia-v[data-versiculo]');if(!span)return;
+ event.preventDefault();event.stopPropagation();var api=window.OVELIA_BIBLIA,title=$('bibliaTituloLivro'),chapter=$('bibliaCapitulo');
+ var heading=title?title.textContent.trim():'Bíblia',n=span.getAttribute('data-versiculo'),cap=chapter?Number(chapter.value):0;
+ var book=api&&api.books&&api.books.find(function(x){return heading===x.name+' '+cap});
+ var reference=heading+','+n,tid=api&&api.traducaoSelecionada?api.traducaoSelecionada():'';
+ var copy=span.cloneNode(true);copy.querySelectorAll('button').forEach(function(x){x.remove()});
+ var ok=add({tipo:'biblia',titulo:reference,referencia:reference,traducao:tid||'',livroCodigo:book?book.code:null,capitulo:cap,versiculo:n,texto:copy.textContent.trim(),href:'#biblia'});
+ b.textContent=ok?'★':'✓';b.title=ok?'Guardado nos favoritos':'Já guardado';render();
 }
 function backupObject(){
  var keys=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('ovelia-')===0)keys.push(k)}
@@ -139,6 +147,7 @@ function attachContentButtons(){
 }
 
 function init(){
+ ['bibliaTexto','blConteudo'].forEach(function(id){var root=$(id);if(root)root.addEventListener('click',favoriteVerse)});
  var filter=$('favoritosFiltro');if(filter)filter.addEventListener('change',render);
  var list=$('favoritosLista');if(list)list.addEventListener('click',function(e){var b=e.target.closest('[data-fav-remover]');if(b){remove(b.getAttribute('data-fav-remover'));render()}});
  var exp=$('exportarDadosBtn');if(exp)exp.addEventListener('click',downloadBackup);

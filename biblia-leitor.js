@@ -325,11 +325,16 @@
     $('blBuscaLivro').focus();
   }
   function closeSelector() { sheet.hidden = true; $('blAbrirLivros').focus(); }
+  function syncTranslationSelector() {
+    var source=$('bibliaTraducao'), target=$('blTraducao'); if(!source||!target)return;
+    target.textContent=''; Array.prototype.forEach.call(source.options,function(o){var item=document.createElement('option');item.value=o.value;item.textContent=o.textContent;item.disabled=o.disabled;target.appendChild(item)});
+    target.value=source.value;target.disabled=source.disabled;
+  }
   function toggleSettings(force) {
     var open = force == null ? settings.hidden : !!force;
     settings.hidden = !open;
     $('blAjustesBtn').setAttribute('aria-expanded', String(open));
-    if (open) $('blFonte').focus();
+    if (open) { syncTranslationSelector(); $('blTraducao').focus(); }
   }
   function onTouchStart(event) {
     if (event.touches.length !== 1 || sheet.hidden === false) { touch = null; return; }
@@ -376,6 +381,7 @@
     $('blAbrirLivros').addEventListener('click', openSelector);
     $('blSair').addEventListener('click', exitReader);
     $('blAjustesBtn').addEventListener('click', function () { toggleSettings(); });
+    $('blTraducao').addEventListener('change',function(){var source=$('bibliaTraducao');if(!source)return;source.value=this.value;source.dispatchEvent(new Event('change',{bubbles:true}));locationLabel.textContent=translationName();});
     $('blFecharAjustes').addEventListener('click', function () { toggleSettings(false); });
     $('blFecharSeletor').addEventListener('click', closeSelector);
     sheet.addEventListener('click', function (event) { if (event.target === sheet) closeSelector(); });
