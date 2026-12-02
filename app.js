@@ -28,7 +28,7 @@ function setProfileControls(){
   var contrasteTopo=$('#aCont');if(contrasteTopo){contrasteTopo.textContent=senior?'Alto contraste':'Contraste';contrasteTopo.setAttribute('aria-label','Ativar ou desativar alto contraste');}
   var compact=profile==='adult';
   var voicePanel=$('#vozControles'),voiceToggle=$('#vozToggle');
-  if(voicePanel&&voiceToggle){voicePanel.hidden=profile!=='senior';voicePanel.classList.remove('voz-aberto');voiceToggle.setAttribute('aria-expanded','false')}
+  if(voicePanel&&voiceToggle){voicePanel.hidden=true;voicePanel.classList.remove('voz-aberto');voiceToggle.setAttribute('aria-expanded','false')}
   $('#textoBtn').hidden=false;$('#temaBtn').hidden=false;
   var contrasteTopo=$('#aCont');if(contrasteTopo)contrasteTopo.hidden=true;
   $('#perfilBtn').hidden=false; /* Kids precisa sempre ter caminho de volta. */
@@ -95,7 +95,7 @@ window.OveliaMainMenu={toggle:toggleMainMenu,close:function(){toggleMainMenu(fal
 renderMenu();
 if(!profile){perfilInicio.hidden=false;var firstProfile=$('[data-profile]',perfilInicio);if(firstProfile)firstProfile.focus()}
 function show(first){
-  var id=location.hash.slice(1);if(!$('section.pg[id="'+id+'"]'))id='home';
+  var rota=window.OveliaRotas?window.OveliaRotas.analisar(location.hash):{id:location.hash.slice(1),partes:[]},id=rota.id;if(!$('section.pg[id="'+id+'"]'))id='home';
   if(profile==='kids'&&['liturgia','santos','terco','rosario','estudos','biblia','sobre'].indexOf(id)>=0){id='home';if(location.hash!=='#home')history.replaceState(null,'',location.pathname+location.search+'#home');}
   $$('section.pg').forEach(function(s){s.classList.toggle('on',s.id===id)});
   $$('#menu a').forEach(function(a){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -104,6 +104,8 @@ function show(first){
   window.scrollTo(0,0);
   var t=PAGES.filter(function(p){return p[0]===id})[0],subTitles={terco:'Terço guiado',rosario:'Santo Rosário'};document.title=(id==='home'?(profile==='kids'?'Pequenas Ovelias — histórias e orações':profile==='senior'?'Ovelias Sábias — fé e oração':'Ovelia — Bíblia, Liturgia Diária e orações católicas'):((t?t[1]:subTitles[id]||id)+' — Ovelia'));
   if(!first){var h=$('#'+id+' h1,#'+id+' h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
+  if(id==='liturgia'&&rota.partes[0]&&/^\d{4}-\d{2}-\d{2}$/.test(rota.partes[0])){var data=$('#litDataEscolhida');if(data&&dataDeIso(rota.partes[0])){data.value=rota.partes[0];data.dispatchEvent(new Event('change',{bubbles:true}))}}
+  if(id==='biblia'&&rota.partes.length>=2&&/^[A-Z0-9]{2,4}$/i.test(rota.partes[0])&&/^\d+$/.test(rota.partes[1])){var livro=rota.partes[0].toUpperCase(),cap=+rota.partes[1];setTimeout(function(){if(window.OVELIA_BIBLIA)window.OVELIA_BIBLIA.abrir(livro,cap)},100)}
 }
 window.addEventListener('hashchange',function(){show(false)});
 document.addEventListener('click',function(e){
@@ -390,14 +392,14 @@ function renderEstudo(tema,leituras,origem){var refs=leituras.map(function(x){re
 function textoHtml(t){return String(t||'').split(/\n+/).map(function(p){return p.trim()}).filter(Boolean).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')}
 function renderLiturgy(d,origem,dt,opts){var antiga=!!(opts&&opts.antiga),pedida=opts&&opts.pedida,leituraObj=d.leituras||{},defs=[['Primeira leitura',leituraObj.primeiraLeitura],['Salmo responsorial',leituraObj.salmo],['Segunda leitura',leituraObj.segundaLeitura],['Aclamação ao Evangelho',leituraObj.aclamacao||leituraObj.aleluia],['Evangelho',leituraObj.evangelho]];var refs=[],blocos='';
  /* Texto integral só é renderizado se o próprio registro declarar autorização e identificar a licença. */
- var textoPorLicenca=d.textoIntegralAutorizado===true&&typeof d.licencaTexto==='string'&&d.licencaTexto.trim().length>=8;
+ var textoPorLicenca=origem==='arquivo'&&d.publicacaoAutorizada===true&&typeof d.decisaoCentralId==='string'&&d.decisaoCentralId.trim().length>=8&&d.textoIntegralAutorizado===true&&typeof d.licencaTexto==='string'&&d.licencaTexto.trim().length>=8;
  var textoAoVivo=false;
  var textoIntegralLiberado=textoPorLicenca||textoAoVivo;
  defs.forEach(function(def){var arr=Array.isArray(def[1])?def[1]:(def[1]?[def[1]]:[]);if(!arr.length)return;var unique=[];
   arr.forEach(function(o){var r=refLeitura(o),titulo=o&&o.titulo?(def[0]==='Evangelho'?tituloEvangelhoCorrigido(o.titulo,r):o.titulo):'';if(r&&unique.indexOf(r)<0)unique.push(r);
     var texto=textoIntegralLiberado&&o&&typeof o.texto==='string'?o.texto.trim():'';
     var refrao=textoIntegralLiberado&&o&&typeof o.refrao==='string'?o.refrao.trim():'';
-    blocos+='<section class="lit-bloco"><h4>'+esc(def[0])+'</h4>'+(titulo&&titulo!==r?'<p class="lit-titulo">'+esc(titulo)+'</p>':'')+(r?'<p class="lit-ref">'+esc(r)+'</p>':'')+(refrao?'<p class="lit-refrao"><strong>Refrão:</strong> '+esc(refrao)+'</p>':'')+(texto?'<div class="lit-texto">'+textoHtml(texto)+'</div>':'')+'</section>'});
+    blocos+='<section class="lit-bloco"><h4>'+esc(def[0])+'</h4>'+(titulo&&titulo!==r?'<p class="lit-titulo">'+esc(titulo)+'</p>':'')+(r?'<p class="lit-ref">'+esc(r)+'</p><button class="btn g" type="button" data-lit-biblia="'+esc(r).replace(/"/g,'&quot;')+'">Abrir referência na Bíblia</button><p class="muted-note" role="status"></p>':'')+(refrao?'<p class="lit-refrao"><strong>Refrão:</strong> '+esc(refrao)+'</p>':'')+(texto?'<div class="lit-texto">'+textoHtml(texto)+'</div><div class="row"><button class="btn g" type="button" data-lit-acao="ouvir">Ouvir leitura</button><button class="btn g" type="button" data-lit-acao="copiar">Copiar leitura</button><button class="btn g" type="button" data-lit-acao="compartilhar">Compartilhar leitura</button></div><p class="muted-note" data-lit-acao-status role="status"></p>':'')+'</section>'});
   if(unique.length)refs.push({titulo:def[0],ref:unique.join(' / ')})});
  var celebracao=d.liturgia||d.celebracao||'Liturgia do dia';var cor=d.cor||d.corLiturgica||'';
  $('#litData').textContent=dataLonga(antiga&&pedida?pedida:dt);
@@ -409,17 +411,20 @@ function renderLiturgy(d,origem,dt,opts){var antiga=!!(opts&&opts.antiga),pedida
  var html=aviso+'<div class="card"><div class="liturgia-meta">'+(antiga?'<span class="tag">Dados de '+dt.toLocaleDateString('pt-BR')+'</span>':'<span class="tag ok">Liturgia do dia</span>')+''+(cor?'<span class="tag">Cor litúrgica: '+esc(cor)+'</span>':'')+'</div><h3 style="margin-top:10px">'+esc(celebracao)+'</h3>';
  if(blocos)html+='<div class="liturgia-leituras">'+blocos+'</div>';
  else html+='<p>Não foi possível identificar as leituras desta data.</p>';
- if(blocos&&!textoIntegralLiberado)html+='<p class="muted-note">O texto integral destas leituras ainda não está disponível nesta versão porque a autorização editorial para sua reprodução não foi confirmada. As referências são mantidas para consulta; a Ovelia não substitui a tradução pretendida por outra.</p><p><a class="btn g" href="https://liturgia.cancaonova.com/pb/" target="_blank" rel="noopener noreferrer">Consultar a Liturgia no site da Canção Nova ↗</a></p>';
+ if(blocos&&!textoIntegralLiberado)html+='<p class="muted-note">Quando disponíveis, as referências são consultadas na Bíblia Portuguesa Mundial, em revisão. O texto bíblico pode diferir da redação oficial da missa; referências ambíguas exigem validação.</p><p><a class="btn g" href="https://liturgia.cancaonova.com/pb/" target="_blank" rel="noopener noreferrer">Consultar fonte externa ↗</a></p>';
  if(blocos&&textoPorLicenca)html+='<p class="muted-note">Texto exibido conforme a licença identificada: '+esc(d.licencaTexto)+'.</p>';
  if(blocos&&LIT_MOSTRAR_TEXTO&&origem!=='api'&&!textoPorLicenca)html+='<p class="muted-note">Nesta consulta o texto das leituras não veio junto; mostramos as referências.</p>';
  if(blocos&&textoAoVivo&&!textoPorLicenca)html+='<p class="muted-note">Texto obtido agora de um serviço externo de liturgia. Os textos litúrgicos pertencem aos seus detentores de direitos. Em caso de dúvida sobre a celebração, confirme com a sua paróquia.</p>';
  if(!textoAoVivo)html+='<p class="muted-note">As referências vêm de um serviço automático. A permissão de acesso à API não comprova, por si só, permissão para redistribuir os textos das leituras. Em caso de dúvida sobre a celebração, confirme com a sua paróquia.</p>';
  html+='</div>';
  litDia.innerHTML=html;litStatus.style.display='none';
+ window.dispatchEvent(new CustomEvent('ovelia:liturgia-renderizada'));
  if(antiga){var rt=$('#litTentarNovamente');if(rt&&pedida)rt.addEventListener('click',function(){carregarLiturgia(isoDe(pedida))})}
  if(!antiga&&isoDe(dt)===iso)$('#homeLit').textContent=celebracao+(cor?' · '+cor:'')+'. Toque para consultar os dados e referências da liturgia de hoje.';
  var tema=escolherTema(d);renderEstudo(tema,antiga?[]:refs,!antiga&&(origem==='arquivo'||origem==='api'));
 }
+litDia.addEventListener('click',function(e){var acao=e.target.closest('[data-lit-acao]');if(acao){var bloco=acao.closest('.lit-bloco'),texto=bloco.querySelector('.lit-texto'),estado=bloco.querySelector('[data-lit-acao-status]'),conteudo=texto?texto.textContent.trim():'';if(!conteudo)return;var tipo=acao.getAttribute('data-lit-acao');if(tipo==='ouvir'){Voz.falar(conteudo,'leitura litúrgica');return}if(tipo==='copiar'){if(!navigator.clipboard){estado.textContent='Cópia indisponível neste navegador.';return}navigator.clipboard.writeText(conteudo).then(function(){estado.textContent='Leitura copiada.'},function(){estado.textContent='Não foi possível copiar agora.'});return}if(tipo==='compartilhar'){if(!navigator.share){estado.textContent='Compartilhamento indisponível; use Copiar leitura.';return}navigator.share({text:conteudo}).catch(function(){estado.textContent='Compartilhamento cancelado ou indisponível.'});return}}var botao=e.target.closest('[data-lit-biblia]');if(!botao)return;var bib=window.OVELIA_BIBLIA,refs=window.OveliaReferencias,saida=botao.parentElement.querySelector('[role="status"]');if(!bib||!refs){saida.textContent='A Bíblia ainda não está pronta. Tente novamente.';return}var r=refs.analisar(botao.getAttribute('data-lit-biblia'),bib.books);if(!r.ok){saida.textContent=r.motivo+' Consulte uma fonte autorizada.';return}var voltar=$('#bibliaVoltarLiturgia');if(voltar)voltar.hidden=false;location.hash='#biblia';setTimeout(function(){bib.abrir(r.livro.code,r.capitulo,null,r.trechos[0].inicio)},80)});
+var voltarLiturgia=$('#bibliaVoltarLiturgia');if(voltarLiturgia)voltarLiturgia.addEventListener('click',function(){voltarLiturgia.hidden=true;location.hash='#liturgia'});
 function esperar(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function comTimeout(p,ms){return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej(new Error('tempo esgotado'))},ms)})])}
 function buscaJson(url,ms){ms=ms||9000;var ctrl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctrl)ctrl.abort()},ms);
