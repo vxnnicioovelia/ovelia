@@ -12,9 +12,9 @@ html.biblia-leitor-ativo body.biblia-leitor-ativo #biblia #bibliaLeitorUX{displa
 html.biblia-leitor-ativo body.biblia-leitor-ativo header,
 html.biblia-leitor-ativo body.biblia-leitor-ativo .site-header,
 html.biblia-leitor-ativo body.biblia-leitor-ativo .ovelia-bottom-nav{display:none!important}
-.biblia-leitor-ux{--bl-bg:#FFFFFF;--bl-panel:#FFFFFF;--bl-fg:#25232A;--bl-muted:#625D68;--bl-line:#E7E4EB;--bl-accent:#6B4FA1;--bl-soft:#F6F4F8;position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;min-height:100dvh;background:var(--bl-bg);color:var(--bl-fg);font-family:Nunito,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:0;opacity:1;transition:opacity .14s ease}
+.biblia-leitor-ux{--bl-bg:#FFF1DC;--bl-panel:#FFF1DC;--bl-fg:#321A16;--bl-muted:#59443C;--bl-line:#D2B99A;--bl-accent:#800020;--bl-soft:#E8C9A0;position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;min-height:100dvh;background:var(--bl-bg);color:var(--bl-fg);font-family:Nunito,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:0;opacity:1;transition:opacity .14s ease}
 .biblia-leitor-ux.bl-loading{opacity:.84}
-.biblia-leitor-ux.bl-escuro{--bl-bg:#19181D;--bl-panel:#222127;--bl-fg:#F2F0F5;--bl-muted:#C1BBC9;--bl-line:#3E3B45;--bl-accent:#C6A9F0;--bl-soft:#2B2832;color-scheme:dark}
+.biblia-leitor-ux.bl-escuro{--bl-bg:#171315;--bl-panel:#282124;--bl-fg:#FFF1DC;--bl-muted:#C3B2A8;--bl-line:#8B7578;--bl-accent:#F4C76B;--bl-soft:#211B1E;color-scheme:dark}
 .biblia-leitor-ux.bl-quente{--bl-bg:#F8F0DE;--bl-panel:#F8F0DE;--bl-fg:#30291F;--bl-muted:#6C5B46;--bl-line:#E5D5B7;--bl-soft:#F1E4CA}
 .bl-toolbar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--bl-line);background:var(--bl-bg);flex-shrink:0}
 .bl-icon-btn{min-width:42px;min-height:42px;border:1px solid var(--bl-line);border-radius:50%;background:var(--bl-panel);color:var(--bl-fg);font:inherit;font-size:1.05rem;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
@@ -131,3 +131,5 @@ html.biblia-leitor-ativo body.biblia-leitor-ativo #biblia>.biblia-licenca-nota{d
 }
 
 .bl-skeleton{min-height:42vh;display:block}
+
+.bl-escuro .bl-chapters-grid button[aria-current=true]{background:#800020;color:#FFF1DC;border-color:#F4C76B}

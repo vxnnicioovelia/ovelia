@@ -42,31 +42,6 @@ body:not(.tema-escuro) {
   color:var(--marrom)!important;
 }
 
-body.tema-escuro {
-  --bg:var(--marrom)!important;
-  --card:var(--bordo)!important;
-  --ink:var(--creme-identidade)!important;
-  --mut:#E8C9A0!important;
-  --line:#70404A!important;
-  --soft:#4A2630!important;
-  --gold:var(--dourado-claro)!important;
-  --olive:var(--dourado-claro)!important;
-  --hero:var(--bordo)!important;
-  --kid:var(--bordo)!important;
-  --kidink:var(--creme-identidade)!important;
-  --tinta:var(--creme-identidade)!important;
-  --tinta-suave:#E8C9A0!important;
-  --noite-900:var(--marrom)!important;
-  --noite-800:var(--bordo)!important;
-  --noite-700:#4A2630!important;
-  --noite-600:#70404A!important;
-  --roxo-700:var(--bordo)!important;
-  --roxo-600:var(--dourado-claro)!important;
-  color-scheme:dark;
-  background:var(--marrom)!important;
-  color:var(--creme-identidade)!important;
-}
-
 /* Navegação, superfícies e chamadas principais. */
 body.tema-claro header,body.tema-claro .vozbar,
 body.tema-claro .card,body.tema-claro details,
@@ -114,34 +89,7 @@ body.tema-claro .jr-texto-biblico,body.tema-claro .jr-verso h4 {color:var(--marr
 body.tema-claro #biblia .biblia-leitor .biblia-n,
 body.tema-claro .jr-verso-numero {color:var(--vinho)!important}
 
-/* No tema escuro, vinho e marrom sustentam as superfícies; dourado fica em acentos. */
-body.tema-escuro header,body.tema-escuro .vozbar,
-body.tema-escuro .card,body.tema-escuro details,
-body.tema-escuro .perfil-card,body.tema-escuro .oracao-hub-card,
-body.tema-escuro .rosario-cabecalho,body.tema-escuro .ovelia-bottom-nav {
-  background:var(--bordo)!important;color:var(--creme-identidade)!important;border-color:#70404A!important;
-}
-body.tema-escuro main {background:var(--marrom)!important;color:var(--creme-identidade)!important}
-body.tema-escuro .hero,body.tema-escuro .rosario-principal,
-body.tema-escuro .btn:not(.g) {background:var(--vinho)!important;color:var(--branco)!important}
-body.tema-escuro .btn.g,body.tema-escuro .tag,body.tema-escuro .chip,
-body.tema-escuro .oracao-hub-icone,body.tema-escuro .rosario-marca {
-  background:#4A2630!important;color:var(--dourado-claro)!important;border-color:#70404A!important;
-}
-body.tema-escuro nav a[aria-current],body.tema-escuro .ovelia-bottom-nav__item[aria-current="page"] {
-  background:var(--vinho-secundario)!important;color:var(--branco)!important;border-color:var(--dourado)!important;
-}
-body.tema-escuro .aviso,body.tema-escuro .kids,body.tema-escuro .kids-trilha {
-  background:var(--bordo)!important;color:var(--creme-identidade)!important;border-color:var(--dourado)!important;
-}
-body.tema-escuro :focus-visible {outline-color:var(--dourado-claro)!important}
-body.tema-escuro #biblia .biblia-leitor:not(.biblia-tema-escuro) .biblia-texto,
-body.tema-escuro .jr-texto-biblico,body.tema-escuro #palavraDiaConteudo .pd-texto {
-  background:var(--bordo)!important;color:var(--creme-identidade)!important;border-color:#70404A!important;
-}
-body.tema-escuro #biblia .biblia-leitor .biblia-n,
-body.tema-escuro .jr-verso-numero {color:var(--dourado-claro)!important}
-
+/* Tema escuro centralizado em tema-escuro.css. */
 @media(prefers-color-scheme:dark) {
   body:not(.tema-claro):not(.tema-escuro) {
     --bg:var(--marrom);--card:var(--bordo);--ink:var(--creme-identidade);

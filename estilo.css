@@ -504,8 +504,8 @@ body.contraste.tema-escuro a:not(.btn){color:#FFFFFF}
 .kids-read-together #kidsStoryText p{margin-block:1em}
 .kids-actions #kidsStoryBack{margin-inline-start:auto}
 body.tema-escuro .kids-feature-tab,body.dark .kids-feature-tab{background:var(--card);color:var(--ink)}
-body.tema-escuro .kids-feature-tab.is-active,body.dark .kids-feature-tab.is-active{background:#352644;color:#fff;border-color:#e4c9ff}
-body.tema-escuro .kids-story-scene,body.dark .kids-story-scene{background:#292333;border-color:#b9a4d5;color:#fff}
+body.tema-escuro .kids-feature-tab.is-active,body.dark .kids-feature-tab.is-active{background:var(--superficie-cartao);color:var(--texto-principal);border-color:var(--destaque)}
+body.tema-escuro .kids-story-scene,body.dark .kids-story-scene{background:var(--superficie-cartao);border-color:var(--destaque);color:var(--texto-principal)}
 @media(min-width:600px){.kids-feature-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(orientation:landscape) and (max-height:520px){.kids-story-scene{min-height:90px}.kids-story-scene span{font-size:2.2rem}}
 @media(prefers-reduced-motion:reduce){.kids-feature-tab{scroll-behavior:auto}}
@@ -671,7 +671,7 @@ body.tema-escuro main .card h2,
 body.tema-escuro main .card h3,
 body.tema-escuro main .card p,
 body.tema-escuro main .card label,
-body.tema-escuro main .card li { color: #F1EDF5; }
+body.tema-escuro main .card li { color: var(--texto-principal); }
 
 /* Filtro quente sobre a página inteira. O pseudo-elemento do HTML cobre também
    cabeçalho, cartões e navegação fixa, sem bloquear toques. */

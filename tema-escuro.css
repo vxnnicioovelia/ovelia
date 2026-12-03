@@ -1,0 +1,23 @@
+/* Tokens semânticos e superfícies noturnas da Ovelia. */
+body.tema-escuro{
+ --superficie-fundo:#171315;--superficie-elevada:#211B1E;--superficie-cartao:#282124;
+ --texto-principal:#FFF1DC;--texto-secundario:#C3B2A8;--destaque:#F4C76B;--borda-tema:rgba(255,241,220,.12);
+ --link-tema:var(--destaque);--erro-tema:#FFB4AB;--sucesso-tema:#B8E0BC;
+ --bg:var(--superficie-fundo);--card:var(--superficie-cartao);--ink:var(--texto-principal);--mut:var(--texto-secundario);
+ --line:var(--borda-tema);--soft:var(--superficie-elevada);--gold:var(--destaque);--olive:var(--destaque);--hero:var(--superficie-cartao);
+ --kid:var(--superficie-cartao);--kidink:var(--texto-principal);--tinta:var(--texto-principal);--tinta-suave:var(--texto-secundario);
+ --noite-900:var(--superficie-fundo);--noite-800:var(--superficie-elevada);--noite-700:var(--superficie-cartao);--noite-600:#59484B;
+ --titulo:var(--texto-principal);--btn-bg:#800020;--btn-ink:#FFF1DC;--btn-bg-hover:#A61B46;--foco:var(--destaque);--on-olive:#321A16;--roxo-700:#800020;--roxo-600:var(--destaque);color-scheme:dark;background:var(--superficie-fundo);color:var(--texto-principal)
+}
+body.tema-escuro main,body.tema-escuro footer,body.tema-escuro section.pg{background:var(--superficie-fundo);color:var(--texto-principal)}
+body.tema-escuro header,body.tema-escuro .card,body.tema-escuro details,body.tema-escuro .perfil-card,body.tema-escuro .oracao-hub-card,body.tema-escuro .rosario-cabecalho,body.tema-escuro .ovelia-bottom-nav,body.tema-escuro header nav.menu-aberto{background:var(--superficie-cartao);color:var(--texto-principal);border-color:var(--borda-tema)}
+body.tema-escuro .btn:not(.g){background:#800020;color:#FFF1DC;border-color:#800020}
+body.tema-escuro .btn.g,body.tema-escuro .tag,body.tema-escuro .chip{background:var(--superficie-elevada);color:var(--texto-principal);border-color:#8B7578}
+body.tema-escuro input,body.tema-escuro select,body.tema-escuro textarea{background:var(--superficie-elevada);color:var(--texto-principal);border-color:#8B7578}
+body.tema-escuro a:not(.btn):not(.ovelia-bottom-nav__item){color:var(--destaque)}
+body.tema-escuro .ovelia-bottom-nav__item:not([aria-current="page"]){color:var(--texto-principal)}
+body.tema-escuro .ovelia-bottom-nav__item[aria-current="page"]{background:#800020;color:#FFF1DC;border-color:var(--destaque)}
+body.tema-escuro :focus-visible{outline-color:var(--destaque)}
+body.tema-escuro .biblia-leitor-ux.bl-escuro{--bl-bg:var(--superficie-fundo);--bl-panel:var(--superficie-cartao);--bl-fg:var(--texto-principal);--bl-muted:var(--texto-secundario);--bl-line:#8B7578;--bl-accent:var(--destaque);--bl-soft:var(--superficie-elevada)}
+body.contraste.tema-escuro{--superficie-fundo:#000;--superficie-elevada:#111;--superficie-cartao:#111;--texto-principal:#FFF;--texto-secundario:#FFF;--borda-tema:#FFF}
+#temaBtn{display:none}#perfilBtn{min-width:44px;min-height:44px;font-size:1.1rem}.vozbar{background:transparent!important;border:0!important;box-shadow:none!important}

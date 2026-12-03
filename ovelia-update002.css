@@ -1,25 +1,4 @@
-/* Tema noturno da candidata; preserva os tokens e preferências existentes. */
-body.tema-escuro{
- --superficie-fundo:#171315;--superficie-cartao:#282124;--superficie-elevada:#211B1E;
- --texto-principal:#FFF1DC;--texto-secundario:#D7C5B9;--borda-tema:#876F73;
- --link-tema:#F4C76B;--erro-tema:#FFB4AB;--sucesso-tema:#B8E0BC;
- --bg:var(--superficie-fundo)!important;--card:var(--superficie-cartao)!important;
- --ink:var(--texto-principal)!important;--mut:var(--texto-secundario)!important;
- --line:var(--borda-tema)!important;--soft:#493036!important;--gold:#F4C76B!important;
- background:var(--superficie-fundo)!important;color:var(--texto-principal)!important;
-}
-body.tema-escuro main{background:var(--superficie-fundo)!important;color:var(--texto-principal)!important}
-body.tema-escuro header,body.tema-escuro .vozbar,body.tema-escuro .card,body.tema-escuro details,
-body.tema-escuro .perfil-card,body.tema-escuro .oracao-hub-card,body.tema-escuro .rosario-cabecalho,
-body.tema-escuro .ovelia-bottom-nav,body.tema-escuro header nav.menu-aberto{
- background:var(--superficie-cartao)!important;color:var(--texto-principal)!important;border-color:var(--borda-tema)!important;
-}
-body.tema-escuro .btn.g,body.tema-escuro .tag,body.tema-escuro .chip{background:#493036!important;color:#F4C76B!important}
-body.tema-escuro .ovelia-bottom-nav__item:not([aria-current="page"]){color:#FFF1DC!important}
-body.tema-escuro .onda1-grade a{background:var(--superficie-cartao);color:var(--texto-principal)}
-body.tema-escuro input,body.tema-escuro select,body.tema-escuro textarea{background:var(--superficie-elevada);color:var(--texto-principal);border-color:var(--borda-tema)}
-body.tema-escuro a:not(.btn):not(.ovelia-bottom-nav__item){color:var(--link-tema)}
-body.tema-escuro #home .home-saudacao{background:#4A0018!important}
+/* Tema escuro centralizado em tema-escuro.css. */
 /* O texto já carregado pelo leitor legado é apresentado no leitor imersivo. */
 #biblia:not(.on) #bibliaAbrirLeitor{display:none}
 body:not(.biblia-leitor-ativo) #bibliaTexto,body:not(.biblia-leitor-ativo) #bibliaNavBaixo{display:none}

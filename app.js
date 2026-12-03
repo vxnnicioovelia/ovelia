@@ -40,7 +40,7 @@ function applyProfile(){
   if(profile==='kids')document.body.classList.add('perfil-kids');
   if(profile==='senior')document.body.classList.add('perfil-senior');
   $$('[data-profile]',perfilInicio).forEach(function(b){var on=b.getAttribute('data-profile')===profile;b.setAttribute('aria-pressed',String(on));b.classList.toggle('selecionado',on)});
-  perfilAtual.textContent=profile?'Perfil ativo: '+PROFILE_NAMES[profile]+'. Para mudar, toque em “Trocar perfil”.':'';
+  perfilAtual.textContent=profile?'Perfil ativo: '+PROFILE_NAMES[profile]+'. Para mudar, toque no ícone de perfil.':'';
   renderMenu();setProfileControls();
   if(kidsHome)kidsHome.hidden=profile!=='kids';
   if(seniorHome)seniorHome.hidden=profile!=='senior';

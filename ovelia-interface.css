@@ -10,11 +10,11 @@
   --ov-light-line:#E7E4EB;
   --ov-light-soft:#F7F6F9;
   --ov-dark-bg:#17181C;
-  --ov-dark-card:#202127;
-  --ov-dark-ink:#F2F0F5;
-  --ov-dark-muted:#C7C2D0;
-  --ov-dark-line:#393740;
-  --ov-dark-soft:#292830;
+  --ov-dark-card:var(--superficie-fundo);
+  --ov-dark-ink:var(--texto-principal);
+  --ov-dark-muted:var(--texto-secundario);
+  --ov-dark-line:#8B7578;
+  --ov-dark-soft:var(--superficie-cartao);
 }
 
 /* Temas globais verdadeiramente neutros; o roxo só destaca estados e ações. */
@@ -43,28 +43,6 @@ body.tema-claro {
   color-scheme:light;
   background:#FFFFFF!important;
   color:#292631!important;
-}
-body.tema-escuro {
-  --bg:var(--ov-dark-bg)!important;
-  --card:var(--ov-dark-card)!important;
-  --ink:var(--ov-dark-ink)!important;
-  --mut:var(--ov-dark-muted)!important;
-  --line:var(--ov-dark-line)!important;
-  --soft:var(--ov-dark-soft)!important;
-  --hero:var(--ov-dark-card)!important;
-  --kid:var(--ov-dark-card)!important;
-  --kidink:var(--ov-dark-ink)!important;
-  --noite-900:#17181C!important;
-  --noite-800:#202127!important;
-  --noite-700:#292830!important;
-  --noite-600:#393740!important;
-  --gold:#BFA4E8!important;
-  --olive:#BFA4E8!important;
-  --tinta:#F2F0F5!important;
-  --tinta-suave:#C7C2D0!important;
-  color-scheme:dark;
-  background:#17181C!important;
-  color:#F2F0F5!important;
 }
 
 /* Superfícies claras: texto escuro por padrão, inclusive dentro de cartões antigos. */
@@ -126,8 +104,8 @@ body.tema-escuro details,
 body.tema-escuro .oracao,
 body.tema-escuro .home-continuar,
 body.tema-escuro .palavra-dia {
-  background-color:#202127;
-  color:#F2F0F5;
+  background-color:var(--superficie-fundo);
+  color:var(--texto-principal);
 }
 body.tema-escuro main h1,
 body.tema-escuro main h2,
@@ -142,22 +120,15 @@ body.tema-escuro main small,
 body.tema-escuro main legend,
 body.tema-escuro main td,
 body.tema-escuro main th {
-  color:#F2F0F5;
+  color:var(--texto-principal);
 }
 body.tema-escuro .muted-note,
 body.tema-escuro .muted,
 body.tema-escuro .home-continuar-aviso,
 body.tema-escuro .pd-data,
-body.tema-escuro .home-lit-rotulo { color:#C7C2D0!important; }
-body.tema-escuro input,
-body.tema-escuro select,
-body.tema-escuro textarea {
-  background:#202127!important;
-  color:#F2F0F5!important;
-  border-color:#484550!important;
-}
+body.tema-escuro .home-lit-rotulo { color:var(--texto-secundario)!important; }
 body.tema-escuro input::placeholder,
-body.tema-escuro textarea::placeholder { color:#B7B1C1!important; opacity:1; }
+body.tema-escuro textarea::placeholder { color:var(--texto-secundario)!important; opacity:1; }
 
 /* Início: seletor antigo .hero não corresponde ao componente real .home-saudacao.
    Estes seletores específicos corrigem o texto branco sobre fundo claro. */
@@ -184,10 +155,10 @@ body.tema-claro #home .home-ovelha,
 body.tema-claro #home .home-pomba { background:#F8F7FA!important; }
 
 body.tema-escuro #home .home-saudacao {
-  background:#202127!important;
+  background:var(--superficie-fundo)!important;
   background-image:none!important;
-  color:#F2F0F5!important;
-  border:1px solid #393740!important;
+  color:var(--texto-principal)!important;
+  border:1px solid #8B7578!important;
   box-shadow:none!important;
 }
 body.tema-escuro #home .home-saudacao::after { display:none!important; }
@@ -197,13 +168,13 @@ body.tema-escuro #home .home-saudacao p,
 body.tema-escuro #home .home-saudacao .home-data,
 body.tema-escuro #home .home-saudacao .home-texto,
 body.tema-escuro #home .home-saudacao .home-texto * {
-  color:#F2F0F5!important;
+  color:var(--texto-principal)!important;
   text-shadow:none!important;
 }
 body.tema-escuro #home .home-saudacao p,
-body.tema-escuro #home .home-saudacao .home-data { color:#C7C2D0!important; }
+body.tema-escuro #home .home-saudacao .home-data { color:var(--texto-secundario)!important; }
 body.tema-escuro #home .home-ovelha,
-body.tema-escuro #home .home-pomba { background:#292830!important; }
+body.tema-escuro #home .home-pomba { background:var(--superficie-cartao)!important; }
 
 /* Navegação e botões: fundos neutros, acento roxo apenas para estado ativo. */
 body.tema-claro .btn.g,
@@ -212,18 +183,12 @@ body.tema-claro .btn[aria-pressed="true"],
 body.tema-claro .ovelia-bottom-nav__item[aria-current="page"] {
   background:#F0EAF8!important; color:#49366D!important; border-color:#D8CBEA!important;
 }
-body.tema-escuro .btn.g,
-body.tema-escuro .ovelia-bottom-nav { background:#202127!important; color:#F2F0F5!important; border-color:#393740!important; }
-body.tema-escuro .btn[aria-pressed="true"],
-body.tema-escuro .ovelia-bottom-nav__item[aria-current="page"] {
-  background:#383044!important; color:#E5D9F5!important; border-color:#5A4A70!important;
-}
 body.tema-claro .tag,
 body.tema-claro .chip { background:#F0EAF8!important; color:#49366D!important; }
 body.tema-escuro .tag,
-body.tema-escuro .chip { background:#383044!important; color:#E5D9F5!important; }
+body.tema-escuro .chip { background:var(--superficie-elevada)!important; color:var(--texto-principal)!important; }
 body.tema-claro .aviso { background:#F8F7FA!important; color:#292631!important; border-color:#D8CBEA!important; }
-body.tema-escuro .aviso { background:#25242A!important; color:#F2F0F5!important; border-color:#5A4A70!important; }
+body.tema-escuro .aviso { background:var(--superficie-cartao)!important; color:var(--texto-principal)!important; border-color:#8B7578!important; }
 
 /* Bíblia: corrigir explicitamente o texto dos versículos nos dois modos.
    O tema escuro interno do leitor é independente do tema global da página. */
@@ -238,15 +203,15 @@ body.tema-escuro .aviso { background:#25242A!important; color:#F2F0F5!important;
 }
 #biblia .biblia-leitor.biblia-tema-escuro,
 body.tema-escuro #biblia .biblia-leitor {
-  background:#202127!important;
-  color:#F2F0F5!important;
-  border-color:#393740!important;
+  background:var(--superficie-fundo)!important;
+  color:var(--texto-principal)!important;
+  border-color:#8B7578!important;
 }
 #biblia .biblia-leitor.biblia-tema-escuro .biblia-texto,
 body.tema-escuro #biblia .biblia-leitor .biblia-texto {
-  background:#25242A!important;
-  color:#F4F1F7!important;
-  border:1px solid #3D3A44!important;
+  background:var(--superficie-cartao)!important;
+  color:var(--texto-principal)!important;
+  border:1px solid #8B7578!important;
   box-shadow:none!important;
 }
 #biblia .biblia-leitor.biblia-tema-escuro .biblia-texto .biblia-par,
@@ -255,25 +220,25 @@ body.tema-escuro #biblia .biblia-leitor .biblia-texto {
 body.tema-escuro #biblia .biblia-leitor .biblia-texto .biblia-par,
 body.tema-escuro #biblia .biblia-leitor .biblia-texto .biblia-v,
 body.tema-escuro #biblia .biblia-leitor .biblia-texto .biblia-v * {
-  color:#F4F1F7!important;
+  color:var(--texto-principal)!important;
   text-shadow:none!important;
 }
 #biblia .biblia-leitor.biblia-tema-escuro .biblia-texto .biblia-n,
-body.tema-escuro #biblia .biblia-leitor .biblia-texto .biblia-n { color:#CBB7EA!important; }
+body.tema-escuro #biblia .biblia-leitor .biblia-texto .biblia-n { color:var(--destaque)!important; }
 #biblia .biblia-leitor.biblia-tema-escuro .biblia-modo-livro,
 #biblia .biblia-leitor.biblia-tema-escuro .biblia-seletor-livro,
 #biblia .biblia-leitor.biblia-tema-escuro .biblia-estudo-ferramentas,
 #biblia .biblia-leitor.biblia-tema-escuro .biblia-ferramenta,
 #biblia .biblia-leitor.biblia-tema-escuro .biblia-resultado,
 #biblia .biblia-leitor.biblia-tema-escuro .biblia-livro-opcao {
-  background:#292830!important;color:#F2F0F5!important;border-color:#484550!important;
+  background:var(--superficie-cartao)!important;color:var(--texto-principal)!important;border-color:#8B7578!important;
 }
 #biblia .biblia-leitor.biblia-tema-escuro label,
 #biblia .biblia-leitor.biblia-tema-escuro summary,
-#biblia .biblia-leitor.biblia-tema-escuro .biblia-ajustes-resumo { color:#F2F0F5!important; }
+#biblia .biblia-leitor.biblia-tema-escuro .biblia-ajustes-resumo { color:var(--texto-principal)!important; }
 #biblia .biblia-leitor.biblia-tema-escuro select,
 #biblia .biblia-leitor.biblia-tema-escuro input {
-  background:#202127!important;color:#F2F0F5!important;border-color:#484550!important;
+  background:var(--superficie-fundo)!important;color:var(--texto-principal)!important;border-color:#8B7578!important;
 }
 body.tema-claro #biblia .biblia-leitor:not(.biblia-tema-escuro) .biblia-modo-livro,
 body.tema-claro #biblia .biblia-leitor:not(.biblia-tema-escuro) .biblia-seletor-livro,
@@ -302,31 +267,32 @@ body.tema-claro #biblia .biblia-leitor:not(.biblia-tema-escuro) input { backgrou
 .oracao-hub-texto strong { color:#292631;font-size:1.02rem; }
 .oracao-hub-texto small { color:#625D69;line-height:1.4;font-size:.88rem; }
 .oracao-hub-seta { font-size:1.45rem;color:#6B4FA1; }
-body.tema-escuro .oracao-hub-card { background:#202127;border-color:#393740;color:#F2F0F5;box-shadow:none; }
-body.tema-escuro .oracao-hub-card:hover { background:#292830;border-color:#5A4A70; }
-body.tema-escuro .oracao-hub-texto strong { color:#F2F0F5; }
-body.tema-escuro .oracao-hub-texto small { color:#C7C2D0; }
-body.tema-escuro .oracao-hub-icone { background:#383044;color:#E5D9F5; }
-body.tema-escuro .oracao-hub-seta { color:#CBB7EA; }
+body.tema-escuro .oracao-hub-card { background:var(--superficie-fundo);border-color:#8B7578;color:var(--texto-principal);box-shadow:none; }
+body.tema-escuro .oracao-hub-card:hover { background:var(--superficie-cartao);border-color:#8B7578; }
+body.tema-escuro .oracao-hub-texto strong { color:var(--texto-principal); }
+body.tema-escuro .oracao-hub-texto small { color:var(--texto-secundario); }
+body.tema-escuro .oracao-hub-icone { background:var(--superficie-elevada);color:var(--texto-principal); }
+body.tema-escuro .oracao-hub-seta { color:var(--destaque); }
 body.tema-claro .categoria-oracao h3 { color:#292631!important; }
-body.tema-escuro .categoria-oracao h3 { color:#F2F0F5!important; }
-body.tema-escuro #oracoes details { background:#202127;color:#F2F0F5;border-color:#393740; }
-body.tema-escuro #oracoes details summary { color:#F2F0F5!important; }
-body.tema-escuro #oracoes .oracao { background:#292830;color:#F2F0F5; }
+body.tema-escuro .categoria-oracao h3 { color:var(--texto-principal)!important; }
+body.tema-escuro #oracoes details { background:var(--superficie-fundo);color:var(--texto-principal);border-color:#8B7578; }
+body.tema-escuro #oracoes details summary { color:var(--texto-principal)!important; }
+body.tema-escuro #oracoes .oracao { background:var(--superficie-cartao);color:var(--texto-principal); }
 .rosario-cabecalho { padding:clamp(18px,4vw,28px);border:1px solid #E7E4EB;border-radius:22px;background:#FFFFFF;color:#292631; }
 .rosario-marca { display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#F0EAF8;color:#49366D;font-size:1.4rem; }
-.rosario-eyebrow { margin:12px 0 4px;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6B4FA1!important; }
+.rosario-eyebrow { margin:12px 0 4px;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold); }
 .rosario-cabecalho h2 { margin:.1em 0 .35em;color:#292631!important; }
 .rosario-cabecalho p:last-child { color:#625D69!important;max-width:60ch; }
 .rosario-acoes { display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 22px; }
-.rosario-principal { background:#6B4FA1!important;color:#FFFFFF!important; }
-body.tema-escuro .rosario-cabecalho { background:#202127;border-color:#393740;color:#F2F0F5; }
-body.tema-escuro .rosario-cabecalho h2 { color:#F2F0F5!important; }
-body.tema-escuro .rosario-cabecalho p:last-child { color:#C7C2D0!important; }
-body.tema-escuro .rosario-marca { background:#383044;color:#E5D9F5; }
-body.tema-escuro .rosario-como-usar { background:#202127;color:#F2F0F5;border-color:#393740; }
+body.tema-claro .rosario-principal { background:#6B4FA1!important;color:#FFFFFF!important; }
+body.tema-escuro .rosario-principal { background:var(--superficie-cartao);color:var(--texto-principal); }
+body.tema-escuro .rosario-cabecalho { background:var(--superficie-fundo);border-color:#8B7578;color:var(--texto-principal); }
+body.tema-escuro .rosario-cabecalho h2 { color:var(--texto-principal)!important; }
+body.tema-escuro .rosario-cabecalho p:last-child { color:var(--texto-secundario)!important; }
+body.tema-escuro .rosario-marca { background:var(--superficie-elevada);color:var(--texto-principal); }
+body.tema-escuro .rosario-como-usar { background:var(--superficie-fundo);color:var(--texto-principal);border-color:#8B7578; }
 body.tema-escuro .rosario-como-usar h3,
-body.tema-escuro .rosario-como-usar li { color:#F2F0F5!important; }
+body.tema-escuro .rosario-como-usar li { color:var(--texto-principal)!important; }
 
 @media(max-width:700px) {
   .oracao-hub { grid-template-columns:1fr;gap:8px;margin:14px 0; }
@@ -359,7 +325,7 @@ body.filtro-quente-ativo::after { content:none!important; }
 
 /* Foco visível e redução de movimento. */
 body.tema-claro :focus-visible { outline:3px solid #8061B0;outline-offset:2px; }
-body.tema-escuro :focus-visible { outline:3px solid #CBB7EA;outline-offset:2px; }
+body.tema-escuro :focus-visible { outline:3px solid var(--destaque);outline-offset:2px; }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important; }
 }
