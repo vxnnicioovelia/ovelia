@@ -178,7 +178,7 @@
     var current = translation ? translation.id : '';
     if(!current){try{current=localStorage.getItem('ovelia-biblia-traducao-v1')||''}catch(e){}}
     translationSelect.innerHTML='';
-    translations.filter(isAvailable).forEach(function(t){
+    translations.forEach(function(t){
       var opt=document.createElement('option'); opt.value=t.id;
       opt.textContent=t.nome + (t.id==='bpm' && isAvailable(t) ? ' — online (rascunho em revisão)' : (isAvailable(t) ? '' : ' — Em preparação'));
       opt.disabled=!isAvailable(t); translationSelect.appendChild(opt);

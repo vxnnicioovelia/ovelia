@@ -13,7 +13,8 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function add(item){
   if(!item||!item.titulo)return false;
   var a=allFav(),key=item.id||[item.tipo,item.titulo,item.referencia||''].join('|');
-  if(a.some(function(x){return x.id===key}))return false;
+  if(!item.id&&item.tipo==='biblia'&&item.traducao&&item.livroCodigo&&item.capitulo&&item.versiculo)key=['biblia',item.traducao,item.livroCodigo,item.capitulo,item.versiculo].join('|');
+  if(a.some(function(x){return x.id===key||(item.tipo==='biblia'&&item.traducao&&item.livroCodigo&&x.tipo==='biblia'&&x.traducao===item.traducao&&x.livroCodigo===item.livroCodigo&&String(x.capitulo)===String(item.capitulo)&&String(x.versiculo)===String(item.versiculo))}))return false;
   item.id=key;item.criado=item.criado||new Date().toISOString();item.perfil=profile();
   if(kidOnly()&&!item.infantil)return false;
   a.unshift(item);return save(FAV_KEY,a);
@@ -23,7 +24,7 @@ function record(item){
  var a=parse(HISTORY_KEY,[]);if(!Array.isArray(a))a=[];
  var id=item.id||item.titulo;
  a=a.filter(function(x){return x.id!==id});
- a.unshift({id:id,titulo:item.titulo,referencia:item.referencia||'',tipo:item.tipo||'leitura',data:new Date().toISOString(),href:item.href||location.hash||'#home'});
+ a.unshift({id:id,titulo:item.titulo,referencia:item.referencia||'',tipo:item.tipo||'leitura',data:new Date().toISOString(),href:item.href||location.hash||'#home',...(item.traducao?{traducao:item.traducao}:{})});
  save(HISTORY_KEY,a.slice(0,30));
 }
 window.OVELIA_FAVORITOS={
