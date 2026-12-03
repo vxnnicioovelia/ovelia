@@ -10,7 +10,7 @@
   var selectorList = $('blResultadosBusca'), chapterList = $('blListaCapitulos');
   var current = { code: 'GEN', chapter: 1, verse: null };
   var lastRenderedSignature = '';
-  var touch = null, immersive = false, menuScroll = 0, pendingTextObserver = null, pendingTextTimer = null;
+  var touch = null, immersive = false, menuScroll = 0, restoreAfterRoute = false, readerOpenedFromHub = false;
   var books = [];
   var STORAGE_KEY = 'ovelia-biblia-leitor-ui-v1';
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -26,13 +26,9 @@
     return [];
   }
   function titleFromLegacy() {
-    var h = $('bibliaTituloLivro'), c = $('bibliaCapitulo');
-    var match = h ? h.textContent.trim().match(/^(.*?)\s+(\d+)$/) : null;
-    if (match) {
-      var b = books.find(function (x) { return x.name === match[1]; });
-      if (b) return { book: b, chapter: Number(match[2]) };
-    }
-    return { book: books.find(function (x) { return x.code === current.code; }) || books[0], chapter: Number(c && c.value) || current.chapter };
+    var api=getAPI(),state=api&&api.estado&&api.estado();
+    if(state&&state.livro)return {book:state.livro,chapter:Number(state.capitulo)||1};
+    return {book:books.find(function(x){return x.code===current.code})||books[0],chapter:current.chapter};
   }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -136,17 +132,17 @@
     locationLabel.textContent = translationName() + ' · ' + book.testament;
     footerLabel.textContent = 'Capítulo ' + current.chapter;
     content.classList.add('bl-loading');
-    content.innerHTML = '<p class="bl-reader-empty">Carregando a passagem solicitada…</p>';
+    content.innerHTML = '<div class="bl-skeleton" role="status" aria-label="Carregando capítulo"></div>';
     lastRenderedSignature = book.code + ':' + current.chapter;
-    waitForLegacyText(book.code, current.chapter);
     return true;
   }
 
   function enterReader() {
-    if(root.hidden)menuScroll=window.scrollY||0;
+    if(root.hidden){menuScroll=window.scrollY||0;readerOpenedFromHub=location.hash==='#biblia'}
     document.documentElement.classList.add('biblia-leitor-ativo');
     document.body.classList.add('biblia-leitor-ativo');
     root.hidden = false;
+    if(location.hash==='#biblia')location.hash='#biblia/leitor';
     setThemeFromApp();
     syncBlueLightFromGlobal();
     syncFromLegacy();
@@ -169,7 +165,7 @@
     immersive = false;
     root.classList.remove('bl-controles-ocultos');
     $('blImersivoBtn').setAttribute('aria-pressed', 'false');
-    if(location.hash==='#biblia')window.scrollTo(0,menuScroll);
+    if(location.hash==='#biblia/leitor'){restoreAfterRoute=true;if(readerOpenedFromHub)history.back();else location.hash='#biblia'}else if(location.hash==='#biblia')window.scrollTo(0,menuScroll);
   }
   function syncFromLegacy() {
     books = apiBooks();
@@ -178,12 +174,8 @@
     current.code = info.book.code;
     current.chapter = info.chapter;
     if (!api || !content) return;
-    var legacyText = $('bibliaTexto');
-    var signature = current.code + ':' + current.chapter;
-    if (legacyText && legacyText.innerHTML && signature !== lastRenderedSignature) {
-      content.classList.remove('bl-loading'); content.innerHTML = legacyText.innerHTML;
-      lastRenderedSignature = signature; highlightPendingVerse();
-    }
+    var state=api.estado(), signature=current.code+':'+current.chapter+':'+(state.traducao||'');
+    if(state.html){content.classList.remove('bl-loading');content.innerHTML=state.html;lastRenderedSignature=signature;highlightPendingVerse()}else showLegacyStatus();
     title.textContent = info.book.name + ' ' + info.chapter;
     locationLabel.textContent = translationName() + ' · ' + info.book.testament;
     footerLabel.textContent = 'Capítulo ' + info.chapter;
@@ -220,45 +212,16 @@
     title.textContent = target.name + ' ' + chapter;
     locationLabel.textContent = translationName() + ' · ' + target.testament;
     footerLabel.textContent = 'Capítulo ' + chapter;
-    content.classList.add('bl-loading'); content.innerHTML = '<p class="bl-reader-empty">Carregando capítulo…</p>';
+    content.classList.add('bl-loading'); content.innerHTML = '<div class="bl-skeleton" role="status" aria-label="Carregando capítulo"></div>';
     lastRenderedSignature = target.code + ':' + chapter;
     view.scrollTop = 0;
     // The core script updates asynchronously; observe the original text node for the completed result.
-    waitForLegacyText(target.code, chapter);
     renderChapterButtons(target);
   }
   function showLegacyStatus() {
-    var state = $('bibliaStatus'), legacy = $('bibliaTexto');
-    if (root.hidden || !state || state.hidden || (legacy && legacy.textContent.trim())) return;
-    content.classList.remove('bl-loading');
-    content.textContent = '';
-    var message = document.createElement('p'); message.className = 'bl-reader-empty';
-    var first = state.querySelector('p'); message.textContent = first ? first.textContent : 'Não foi possível carregar este capítulo.';
-    content.appendChild(message);
-    if (state.querySelector('button')) {
-      var retry = document.createElement('button'); retry.type = 'button'; retry.className = 'btn g'; retry.textContent = 'Tentar novamente';
-      retry.addEventListener('click', function () { var original = state.querySelector('button'); if (original) original.click(); });
-      content.appendChild(retry);
-    }
-  }
-  function waitForLegacyText(code, chapter) {
-    var legacy = $('bibliaTexto');
-    if (pendingTextObserver) pendingTextObserver.disconnect();
-    if (pendingTextTimer) clearTimeout(pendingTextTimer);
-    function copyWhenReady() {
-      var info = titleFromLegacy();
-      if (info.book && info.book.code === code && info.chapter === chapter && legacy && legacy.innerHTML.trim()) {
-        if (pendingTextObserver) pendingTextObserver.disconnect(); pendingTextObserver = null;
-        if (pendingTextTimer) clearTimeout(pendingTextTimer); pendingTextTimer = null;
-        content.classList.remove('bl-loading'); content.innerHTML = legacy.innerHTML;
-        lastRenderedSignature = code + ':' + chapter; syncFromLegacy();
-        if (current.verse) { var verse = content.querySelector('[data-versiculo="' + String(current.verse).replace(/\D/g, '') + '"]'); if (verse) verse.classList.add('biblia-versiculo-destacado'); }
-        renderBookList(); renderChapterButtons(info.book);
-      }
-    }
-    pendingTextObserver = new MutationObserver(copyWhenReady);
-    if (legacy) pendingTextObserver.observe(legacy, { childList: true, subtree: true, characterData: true });
-    pendingTextTimer = window.setTimeout(function () { copyWhenReady(); showLegacyStatus(); }, 250);
+    var api=getAPI(),state=api&&api.estado&&api.estado();if(root.hidden||!state||state.html)return;
+    content.textContent='';var message=document.createElement('p');message.className='bl-reader-empty';if(/^Carregando/.test(state.status||'')){message.className='bl-skeleton';message.setAttribute('aria-label','Carregando capítulo')}else message.textContent=state.status||'Escolha um livro para começar a leitura.';content.appendChild(message);
+    if(state.podeRepetir){var retry=document.createElement('button');retry.type='button';retry.className='btn g';retry.textContent='Tentar novamente';retry.addEventListener('click',function(){api.recarregar()});content.appendChild(retry)}
   }
   function renderBookList(filter) {
     books = apiBooks();
@@ -302,8 +265,7 @@
           if (api) api.abrir(book.code, chapter);
           $('blTituloSeletor').textContent = book.name + ' — capítulo ' + chapter;
           sheet.hidden = true;
-          waitForLegacyText(book.code, chapter);
-          content.classList.add('bl-loading'); content.innerHTML = '<p class="bl-reader-empty">Carregando capítulo…</p>';
+          content.classList.add('bl-loading'); content.innerHTML = '<div class="bl-skeleton" role="status" aria-label="Carregando capítulo"></div>';
           lastRenderedSignature = book.code + ':' + chapter;
           title.textContent = book.name + ' ' + chapter;
           locationLabel.textContent = translationName() + ' · ' + book.testament;
@@ -338,12 +300,13 @@
   }
   function onTouchStart(event) {
     if (event.touches.length !== 1 || sheet.hidden === false) { touch = null; return; }
-    var t = event.touches[0]; touch = { x: t.clientX, y: t.clientY, time: Date.now(), target: event.target };
+    var t = event.touches[0]; if(t.clientX<=20){touch={edge:true,x:t.clientX,y:t.clientY,time:Date.now()};return} touch = { x: t.clientX, y: t.clientY, time: Date.now(), target: event.target };
   }
   function onTouchEnd(event) {
     if (!touch || event.changedTouches.length !== 1 || immersive && event.target.closest('button,input,select,a')) { touch = null; return; }
     var t = event.changedTouches[0], dx = t.clientX - touch.x, dy = t.clientY - touch.y;
     var start = touch; touch = null;
+    if(start.edge){if(dx>100&&Math.abs(dy)<45){event.stopPropagation();exitReader()}return;}
     if (Math.abs(dx) < 65 || Math.abs(dx) < Math.abs(dy) * 1.35 || Date.now() - start.time > 850) return;
     if (start.target.closest('button,input,select,a') || start.target.closest('.biblia-favoritar')) return;
     navigate(dx < 0 ? 1 : -1);
@@ -359,23 +322,6 @@
     footerLabel.textContent = 'Capítulo ' + info.chapter;
     renderBookList();
     renderChapterButtons(info.book);
-  }
-  function observeLegacyContent() {
-    var legacy = $('bibliaTexto');
-    if (!legacy) return;
-    new MutationObserver(function () {
-      if (root.hidden) return;
-      var info = titleFromLegacy();
-      if (!info.book) return;
-      var signature = info.book.code + ':' + info.chapter;
-      if (legacy.innerHTML.trim()) {
-        content.classList.remove('bl-loading');
-        content.innerHTML = legacy.innerHTML;
-        content.classList.remove('bl-page-enter'); void content.offsetWidth; content.classList.add('bl-page-enter');
-        lastRenderedSignature = signature;
-        trackLegacyState();
-      }
-    }).observe(legacy, { childList: true, subtree: true, characterData: true });
   }
   function bind() {
     $('blAbrirLivros').addEventListener('click', openSelector);
@@ -426,12 +372,13 @@
       }
     });
     window.addEventListener('hashchange', function () {
-      if (location.hash !== '#biblia' && !root.hidden) exitReader();
+      if(location.hash==='#biblia/leitor'){if(root.hidden)enterReader();return}
+      if(!root.hidden)exitReader();
+      if(location.hash==='#biblia'&&restoreAfterRoute){restoreAfterRoute=false;window.setTimeout(function(){window.scrollTo(0,menuScroll)},30)}
     });
-    observeLegacyContent();
-    var statusNode = $('bibliaStatus');
-    if (statusNode) new MutationObserver(showLegacyStatus).observe(statusNode, {childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden']});
+    window.addEventListener('ovelia:biblia-atualizou',function(){if(root.hidden)return;syncFromLegacy();renderBookList();var info=titleFromLegacy();if(info.book)renderChapterButtons(info.book)});
   }
   restoreSettings();
   bind();
+  if(location.hash==='#biblia/leitor')window.setTimeout(enterReader,0);
 })();

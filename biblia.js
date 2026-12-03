@@ -194,7 +194,7 @@
     status.textContent='';
     var p=document.createElement('p'); p.textContent=message; status.appendChild(p);
     if (retry) { var b=document.createElement('button'); b.type='button'; b.className='btn g'; b.textContent='Tentar novamente'; b.addEventListener('click',function(){loadChapter(chapter);}); status.appendChild(b); }
-    status.hidden=false;
+    status.hidden=false;window.dispatchEvent(new CustomEvent('ovelia:biblia-atualizou'));
   }
   function metadataCredits(t) {
     var license=t&&t.licenca||{};
@@ -329,7 +329,7 @@
     if(open)html+='</p>';
     texto.innerHTML=html;
     if(!html){setStatus('Este capítulo não contém texto validado.');return;}
-    status.hidden=true;
+    status.hidden=true;window.dispatchEvent(new CustomEvent('ovelia:biblia-atualizou'));
   }
   function loadChapter(nextChapter, options) {
     options=options||{};
@@ -344,8 +344,7 @@
     chapterSelect.value=String(ch);updateControls();savePosition();metadataCredits(t);clearText();
     if(!isAvailable(t)){setStatus((t?t.nome:'Esta tradução')+' ainda não está disponível para leitura. A navegação por livro e capítulo permanece disponível.');return;}
     setStatus('Carregando '+book.name+' '+ch+'…');
-    loadChapterData(book,ch,t).then(function(data){if(token!==requestId||t!==translation)return;if(isKids()){clearText();setStatus('A Bíblia adulta não está disponível no perfil Pequenas Ovelias.');return;}drawChapter(book,data,ch);if(pendingVerse){var alvo=texto.querySelector('[data-versiculo="'+String(pendingVerse).replace(/[^0-9]/g,'')+'"]');if(alvo){alvo.classList.add('biblia-versiculo-destacado');alvo.scrollIntoView({behavior:'smooth',block:'center'});}pendingVerse=null;}}).catch(function(err){if(token!==requestId||t!==translation)return;if(isKids()){clearText();setStatus('A Bíblia adulta não está disponível no perfil Pequenas Ovelias.');return;}clearText();setStatus(err&&err.message?err.message:'Não foi possível carregar este capítulo.',true);});
-    if(!options.noScroll && panel.scrollIntoView) panel.scrollIntoView({behavior:'smooth',block:'start'});
+    loadChapterData(book,ch,t).then(function(data){if(token!==requestId||t!==translation)return;if(isKids()){clearText();setStatus('A Bíblia adulta não está disponível no perfil Pequenas Ovelias.');return;}drawChapter(book,data,ch);if(pendingVerse){var alvo=texto.querySelector('[data-versiculo="'+String(pendingVerse).replace(/[^0-9]/g,'')+'"]');if(alvo){alvo.classList.add('biblia-versiculo-destacado');}pendingVerse=null;}}).catch(function(err){if(token!==requestId||t!==translation)return;if(isKids()){clearText();setStatus('A Bíblia adulta não está disponível no perfil Pequenas Ovelias.');return;}clearText();setStatus(err&&err.message?err.message:'Não foi possível carregar este capítulo.',true);});
   }
   function selectBook(book, restore) {
     if(isKids()){setStatus('A Bíblia adulta não está disponível no perfil Pequenas Ovelias.');return;}
@@ -406,7 +405,7 @@
       renderTranslationOptions();metadataCredits(translation);
       if(isKids()){clearText();setStatus('A Bíblia adulta não está disponível no perfil Pequenas Ovelias.');return;}
       var pos=readPosition(translation), b=pos&&books.find(function(x){return x.code===pos.code;});
-      selected=b||books[0];chapter=pos&&b?Math.max(1,Math.min(chapterCount(b),+pos.chapter||1)):1;fillChapters(selected);loadChapter(chapter,{noScroll:true});
+      selected=b||books[0];chapter=pos&&b?Math.max(1,Math.min(chapterCount(b),+pos.chapter||1)):1;fillChapters(selected);if(/^#biblia(?:\/leitor)?$/.test(location.hash))loadChapter(chapter,{noScroll:true});else setStatus('Escolha um livro para iniciar a leitura.');
     });
   }
   translationSelect.addEventListener('change',function(){
@@ -462,6 +461,7 @@
     else if(translation){renderTranslationOptions();if(selected)loadChapter(chapter,{noScroll:true});}
   });
   profileObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
+  window.addEventListener('hashchange',function(){if(/^#biblia(?:\/leitor)?$/.test(location.hash)&&selected&&!texto.textContent.trim())loadChapter(chapter,{noScroll:true})});
   initCatalog().then(function(){window.dispatchEvent(new CustomEvent('ovelia:biblia-pronta'))});
   window.OVELIA_BIBLIA = {
     abrir:function(code,cap,translationId,verse){
@@ -470,6 +470,8 @@
       var b=books.find(function(x){return x.code===code;});if(!b){setStatus('Livro inexistente no catálogo: '+code+'.');return;}
       selected=b;fillChapters(b);pendingVerse=verse||null;loadChapter(cap||1);atualizarVoltaEstudo();window.dispatchEvent(new CustomEvent('ovelia:biblia-abrir'));
     },
+    estado:function(){return {livro:selected,capitulo:chapter,traducao:translation&&translation.id,html:texto.innerHTML,status:status.hidden?'':(status.querySelector('p')?status.querySelector('p').textContent:status.textContent.trim()),podeRepetir:!!status.querySelector('button')};},
+    recarregar:function(){if(selected)loadChapter(chapter,{noScroll:true});},
     traducaoSelecionada:function(){return isAvailable(translation)?translation.id:null;},
     textoReferencia:textoReferencia,
     books:books.map(function(b){return {name:b.name,code:b.code,chapters:b.chapters,testament:b.testament};}),
