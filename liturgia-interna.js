@@ -19,7 +19,7 @@
     if(!bloco.isConnected)return;aviso.remove();var texto=document.createElement('div');texto.className='lit-texto';r.versiculos.forEach(function(v){var p=document.createElement('p');p.textContent=String(v.numero)+' '+v.texto;texto.appendChild(p)});bloco.appendChild(texto);
     var credito=document.createElement('p');credito.className='muted-note';credito.textContent='Bíblia Portuguesa Mundial (BPM), domínio público, tradução em revisão. Texto bíblico correspondente; pode diferir do Lecionário oficial.';bloco.appendChild(credito);
     var acoes=document.createElement('div');acoes.className='row';[['ouvir','Ouvir leitura'],['copiar','Copiar leitura'],['compartilhar','Compartilhar leitura']].forEach(function(x){var button=document.createElement('button');button.type='button';button.className='btn g';button.dataset.litAcao=x[0];button.textContent=x[1];acoes.appendChild(button)});bloco.appendChild(acoes);var status=document.createElement('p');status.className='muted-note';status.dataset.litAcaoStatus='';status.setAttribute('role','status');bloco.appendChild(status);
-   }).catch(function(e){if(bloco.isConnected)aviso.textContent=(e&&e.message?e.message:'Texto indisponível.')+' Consulte a referência na Bíblia ou uma fonte autorizada.'});
+   }).catch(function(e){if(bloco.isConnected){aviso.textContent='Texto não disponível aqui.';var fonte=document.getElementById('litFonteAlternativa');if(fonte)fonte.hidden=false}});
   })}
   window.addEventListener('ovelia:liturgia-renderizada',atualizar);window.addEventListener('ovelia:biblia-pronta',function(){pronta=true;atualizar()});atualizar();
  }

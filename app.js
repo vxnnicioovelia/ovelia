@@ -353,7 +353,7 @@ $('#buscaLivro').addEventListener('input',function(e){drawLivros(e.target.value)
    Fonte principal: dados/liturgia/AAAA-MM-DD.json (gravado todo dia pelo workflow "Liturgia diária").
    Se o arquivo do dia não existir, tenta a API comunitária ao vivo; por último, o arquivo manual liturgia.js.
    Referências e metadados podem aparecer sem o texto integral. Sem autorização editorial confirmada, a interface oferece consulta externa identificada. */
-/* Decisão do responsável pelo site: exibir o texto das leituras vindo da fonte ao vivo. Para voltar a mostrar só as referências, troque para false. */
+/* Textos litúrgicos da fonte ao vivo não são redistribuídos sem autorização. */
 var LIT_MOSTRAR_TEXTO=false;
 function dataHojeSaoPaulo(){var p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(p);if(m)return new Date(+m[1],+m[2]-1,+m[3],12);var parts=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),o={};parts.forEach(function(x){o[x.type]=x.value});return new Date(+o.year,+o.month-1,+o.day,12)}
 var hoje=dataHojeSaoPaulo();
@@ -399,7 +399,7 @@ function renderLiturgy(d,origem,dt,opts){var antiga=!!(opts&&opts.antiga),pedida
   arr.forEach(function(o){var r=refLeitura(o),titulo=o&&o.titulo?(def[0]==='Evangelho'?tituloEvangelhoCorrigido(o.titulo,r):o.titulo):'';if(r&&unique.indexOf(r)<0)unique.push(r);
     var texto=textoIntegralLiberado&&o&&typeof o.texto==='string'?o.texto.trim():'';
     var refrao=textoIntegralLiberado&&o&&typeof o.refrao==='string'?o.refrao.trim():'';
-    blocos+='<section class="lit-bloco"><h4>'+esc(def[0])+'</h4>'+(titulo&&titulo!==r?'<p class="lit-titulo">'+esc(titulo)+'</p>':'')+(r?'<p class="lit-ref">'+esc(r)+'</p><button class="btn g" type="button" data-lit-biblia="'+esc(r).replace(/"/g,'&quot;')+'">Abrir referência na Bíblia</button><p class="muted-note" role="status"></p>':'')+(refrao?'<p class="lit-refrao"><strong>Refrão:</strong> '+esc(refrao)+'</p>':'')+(texto?'<div class="lit-texto">'+textoHtml(texto)+'</div><div class="row"><button class="btn g" type="button" data-lit-acao="ouvir">Ouvir leitura</button><button class="btn g" type="button" data-lit-acao="copiar">Copiar leitura</button><button class="btn g" type="button" data-lit-acao="compartilhar">Compartilhar leitura</button></div><p class="muted-note" data-lit-acao-status role="status"></p>':'')+'</section>'});
+    blocos+='<section class="lit-bloco"><h4>'+esc(def[0])+'</h4>'+(titulo&&titulo!==r?'<p class="lit-titulo">'+esc(titulo)+'</p>':'')+(r?'<p class="lit-ref">'+esc(r)+'</p><button class="btn g" type="button" data-lit-biblia="'+esc(r).replace(/"/g,'&quot;')+'">Ler o capítulo completo</button><p class="muted-note" role="status"></p>':'')+(refrao?'<p class="lit-refrao"><strong>Refrão:</strong> '+esc(refrao)+'</p>':'')+(texto?'<div class="lit-texto">'+textoHtml(texto)+'</div><div class="row"><button class="btn g" type="button" data-lit-acao="ouvir">Ouvir leitura</button><button class="btn g" type="button" data-lit-acao="copiar">Copiar leitura</button><button class="btn g" type="button" data-lit-acao="compartilhar">Compartilhar leitura</button></div><p class="muted-note" data-lit-acao-status role="status"></p>':'')+'</section>'});
   if(unique.length)refs.push({titulo:def[0],ref:unique.join(' / ')})});
  var celebracao=d.liturgia||d.celebracao||'Liturgia do dia';var cor=d.cor||d.corLiturgica||'';
  $('#litData').textContent=dataLonga(antiga&&pedida?pedida:dt);
@@ -407,15 +407,16 @@ function renderLiturgy(d,origem,dt,opts){var antiga=!!(opts&&opts.antiga),pedida
  var qualFonte=d.origemDados|| (origem==='arquivo'?'arquivo salvo pela Ovelia':(origem==='api'?'consulta ao vivo a um serviço público de liturgia':'cadastro manual da Ovelia'));
  $('#litAtual').textContent='Fonte: '+qualFonte+' · dados de '+dt.toLocaleDateString('pt-BR')+(origem==='arquivo'?atualizado:'')+(antiga?' (anteriores à data pedida)':'')+'.';
  $('#litAtual').style.fontSize='.88rem';
- var aviso=antiga?'<div class="aviso" role="alert"><p><strong>Atenção: esta NÃO é a liturgia de '+(pedida?pedida.toLocaleDateString('pt-BR'):'hoje')+'.</strong></p><p>Não conseguimos carregar os dados desse dia agora. Abaixo está a última liturgia salva, de '+dataLonga(dt)+'. Não use estas leituras como as de hoje.</p><button class="btn g" type="button" id="litTentarNovamente">Tentar novamente</button> <a class="btn g" href="https://liturgia.cancaonova.com/pb/" target="_blank" rel="noopener noreferrer">Consultar a Liturgia no site da Canção Nova ↗</a></div>':'';
+ var aviso=antiga?'<div class="aviso" role="alert"><p><strong>Atenção: esta NÃO é a liturgia de '+(pedida?pedida.toLocaleDateString('pt-BR'):'hoje')+'.</strong></p><p>Não conseguimos carregar os dados desse dia agora. Abaixo está a última liturgia salva, de '+dataLonga(dt)+'. Não use estas leituras como as de hoje.</p><button class="btn g" type="button" id="litTentarNovamente">Tentar novamente</button></div>':'';
  var html=aviso+'<div class="card"><div class="liturgia-meta">'+(antiga?'<span class="tag">Dados de '+dt.toLocaleDateString('pt-BR')+'</span>':'<span class="tag ok">Liturgia do dia</span>')+''+(cor?'<span class="tag">Cor litúrgica: '+esc(cor)+'</span>':'')+'</div><h3 style="margin-top:10px">'+esc(celebracao)+'</h3>';
  if(blocos)html+='<div class="liturgia-leituras">'+blocos+'</div>';
  else html+='<p>Não foi possível identificar as leituras desta data.</p>';
- if(blocos&&!textoIntegralLiberado)html+='<p class="muted-note">Quando disponíveis, as referências são consultadas na Bíblia Portuguesa Mundial, em revisão. O texto bíblico pode diferir da redação oficial da missa; referências ambíguas exigem validação.</p><p><a class="btn g" href="https://liturgia.cancaonova.com/pb/" target="_blank" rel="noopener noreferrer">Consultar fonte externa ↗</a></p>';
+ if(blocos&&!textoIntegralLiberado)html+='<p class="muted-note">Texto bíblico da BPM (em revisão); pode diferir da redação oficial da missa.</p>';
+ html+='<p id="litFonteAlternativa" class="muted-note"'+(blocos?' hidden':'')+'><a href="https://liturgia.cancaonova.com/pb/" target="_blank" rel="noopener noreferrer">Consultar fonte externa (opcional) ↗</a></p>';
  if(blocos&&textoPorLicenca)html+='<p class="muted-note">Texto exibido conforme a licença identificada: '+esc(d.licencaTexto)+'.</p>';
  if(blocos&&LIT_MOSTRAR_TEXTO&&origem!=='api'&&!textoPorLicenca)html+='<p class="muted-note">Nesta consulta o texto das leituras não veio junto; mostramos as referências.</p>';
  if(blocos&&textoAoVivo&&!textoPorLicenca)html+='<p class="muted-note">Texto obtido agora de um serviço externo de liturgia. Os textos litúrgicos pertencem aos seus detentores de direitos. Em caso de dúvida sobre a celebração, confirme com a sua paróquia.</p>';
- if(!textoAoVivo)html+='<p class="muted-note">As referências vêm de um serviço automático. A permissão de acesso à API não comprova, por si só, permissão para redistribuir os textos das leituras. Em caso de dúvida sobre a celebração, confirme com a sua paróquia.</p>';
+
  html+='</div>';
  litDia.innerHTML=html;litStatus.style.display='none';
  window.dispatchEvent(new CustomEvent('ovelia:liturgia-renderizada'));
@@ -456,7 +457,7 @@ function fallbackLiturgy(dt,seq){var dtIso=isoDe(dt),L=window.LITURGIA||{dias:[]
  ultimoSalvo(dt).then(function(r){if(seq!==litSeq)return;renderLiturgy(r.d,'arquivo',r.dt,{antiga:true,pedida:dt})}).catch(function(){if(seq!==litSeq)return;indisponivel(dt)})}
 function indisponivel(dt){var dtIso=isoDe(dt);
  litStatus.style.display='none';$('#litAtual').textContent='';
- litDia.innerHTML='<div class="card" role="alert"><span class="tag">Indisponível agora</span><h3>Não conseguimos carregar a liturgia de '+esc(dt.toLocaleDateString('pt-BR'))+'</h3><p>A fonte dos dados não respondeu ou enviou algo inesperado. Não vamos inventar nem mostrar leituras de outro dia. Verifique sua conexão e tente de novo, ou consulte a liturgia em um site externo.</p><div class="row"><button class="btn" type="button" id="litTentarNovamente">Tentar novamente</button><a class="btn g" href="https://liturgia.cancaonova.com/pb/" target="_blank" rel="noopener noreferrer">Consultar a Liturgia no site da Canção Nova ↗</a></div></div>';
+ litDia.innerHTML='<div class="card" role="alert"><span class="tag">Indisponível agora</span><h3>Não conseguimos carregar a liturgia de '+esc(dt.toLocaleDateString('pt-BR'))+'</h3><p>Verifique a conexão e tente novamente.</p><div class="row"><button class="btn" type="button" id="litTentarNovamente">Tentar novamente</button><a href="https://liturgia.cancaonova.com/pb/" target="_blank" rel="noopener noreferrer">Fonte externa (opcional) ↗</a></div></div>';
  var retry=$('#litTentarNovamente');if(retry)retry.addEventListener('click',function(){carregarLiturgia(dtIso)});
  var n=Math.floor((new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())-new Date(dt.getFullYear(),0,0))/86400000);renderEstudo(temasEstudo[n%temasEstudo.length],[],false);
 }
