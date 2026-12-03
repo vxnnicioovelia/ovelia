@@ -1,6 +1,6 @@
 /* Interface e dados litúrgicos locais consultados; APIs externas não são armazenadas. */
 'use strict';
-var CACHE='ovelia-shell-v69-ovebibc01', CACHE_LEGADO='ovelia-liturgia-legado-v1'
+var CACHE='ovelia-shell-v70-u0046', CACHE_LEGADO='ovelia-liturgia-legado-v1'
 var SHELL=[
   './','./index.html',
   './estilo.css?v=20261025-auditoria1','./favoritos.css?v=20261023-parte10','./biblia.css?v=20261024-versiculos-bpm1','./biblia-leitor.css?v=20261024-leitor-tema-global4',
@@ -9,7 +9,7 @@ var SHELL=[
   './inicio-dados.js?v=20261018-inicio1','./liturgia.js?v=20261020-liturgia11','./rotas-onda1.js?v=3','./referencias-liturgicas.js?v=update002-1','./nucleo-liturgico.js?v=ove-exec-004','./experiencia-liturgica.js?v=ove-onda1','./app.js?v=ove003-1',
   './navegacao-inferior.js?v=ove-rotas2','./favoritos.js?v=ovebibc01-1','./biblia.js?v=ovebib002-1','./liturgia-interna.js?v=ove003-1','./biblia-leitor.js?v=ovebibc01-1',
   './calendario-liturgico.js?v=ove-exec-002','./inicio.js?v=ove-cls1',
-  './regras.js?v=20261019-estudos4','./trilha.js?v=20261023-modulos1',
+  './regras.js?v=20261019-estudos4','./trilha.js?v=ove-u004-6',
   './progresso.js?v=20261023-modulos1','./licoes-001-010.js?v=20261023-modulos1',
   './interface.js?v=20261024-versiculos-bpm1','./licoes-011-020.js?v=20261023-modulos1','./ovelia-pwa.js?v=20261019-2','./ovelia-kids.js?v=20261022-usabilidade2','./conta-config.js?v=update002-1','./conta-interface.js?v=update002-1','./conta-firebase.mjs','./local-first.js',
   './icone-128.png','./favicon-64.png','./apple-touch-icon.png','./ovelha.png','./ovelha-biblia.png','./pomba.png','./assets/personagens/ovelhinha/com-biblia.webp','./assets/personagens/pombinha/completa.webp',
